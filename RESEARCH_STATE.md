@@ -3,3 +3,4 @@
 1 feat: implement sinusoidal motion and reversal experiments — 15 STANDARD cases, 4 passed, 1 warning in 0.06s. MD HTML PDF checked. Kinematic observations only, no wave dynamics.
 2 feat: implement physical dynamical systems — 6 STANDARD cases, 6 passed, 1 warning in 0.18s. MD HTML PDF checked. Short dimensionless runs, no laboratory calibration.
 3 feat: implement snapshot and state identity engine — 11 STANDARD cases, 7 passed, 1 warning in 0.20s. MD HTML PDF checked. Selected history vertices only.
+4 feat: implement internal observer and memory models — 12 STANDARD cases, 8 passed, 1 warning in 0.21s. MD HTML PDF checked. Idealized record channels.

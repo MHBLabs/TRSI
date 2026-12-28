@@ -31,3 +31,15 @@ EXP-03-008,different history,equal predicates,7.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H0
 EXP-03-009,hidden,equal predicates,5.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
 EXP-03-010,deterministic future,equal predicates,7.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
 EXP-03-011,random replay,equal predicates,7.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-04-001,memory and environment,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-002,environment,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-003,memory,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-004,full restore,accuracy,0.5,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-005,working only,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-006,remove episodic,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-007,remove semantic,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-008,trace,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-009,two readers,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-010,false memory,accuracy,0.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-011,hidden history,accuracy,0.5,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-012,external comparison,accuracy,0.5,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
