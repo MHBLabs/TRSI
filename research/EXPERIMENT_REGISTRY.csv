@@ -56,3 +56,16 @@ EXP-05-010,unstable vs shear,peak gain,526378352.0169491,RQ12 RQ13 RQ14 RQ15,H09
 EXP-05-011,integer,mismatches,0.0,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
 EXP-05-012,half,mean return RMS,0.7286750210690246,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
 EXP-05-013,coarse return,mean return RMS,1.2525553444314662e-16,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-06-001,freeze all,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-002,freeze clock,ambiguous readings,1.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-003,freeze reader,ambiguous readings,1.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-004,reverse clock,ambiguous readings,32.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-005,reverse system,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-006,reverse both,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-007,drift,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-008,reset clock,ambiguous readings,32.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-009,lose count,ambiguous readings,8.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-010,same histories,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-011,matched,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-012,oscillator,ambiguous readings,5.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-013,aperiodic,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
