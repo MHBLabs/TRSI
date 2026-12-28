@@ -7,13 +7,27 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#122f34;font:17px/2 Vazirmatn,Tahoma,sans-serif}main,nav,footer{width:min(1120px,91%);margin:auto}a{color:#006861;text-underline-offset:5px}a:hover{color:#ac452a}nav,section,footer{border-bottom:1px solid #cbd4ce;padding:48px 0}nav,.flex{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}nav{padding:18px 0;font-size:15px}nav a{text-decoration:none}nav b{margin-left:auto;font:bold 20px monospace;letter-spacing:1px}small,.tag{font-size:14px;color:#466361}.tag{color:#a04127;font-weight:600}h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(36px,4vw,55px);line-height:1.55;letter-spacing:-1px}h2{font-size:clamp(25px,3vw,34px);line-height:1.6}h3{font-size:20px}p{max-width:76ch}.hero,.cols{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:4%}.cols{grid-template-columns:1fr 1fr;align-items:start;gap:22px 4%}.btn,button{font:inherit;font-size:15px;text-decoration:none;background:#006861;color:white;padding:7px 17px;border-radius:8px;cursor:pointer;border:none}.btn:hover{color:white;background:#104941}figure{background:#102e36;color:#f8faf8;border-radius:22px;margin:0;padding:24px;box-shadow:0 12px 25px #0e242914}figure small{color:#b4d7d2}figure .flex{justify-content:space-between}svg,input{width:100%;display:block}input{accent-color:#69e3cb;cursor:ew-resize;margin:10px 0}button{background:#264650;padding:4px 12px}button[aria-pressed=true]{color:#102e36;background:#7de3ca}#readout{font:16px/2 monospace;color:#ffe4b2;text-align:center}figcaption{font-size:15px;min-height:4em}article{padding:20px 0;border-top:2px solid #9dbbb4}.math{direction:ltr;display:block;padding:12px;background:#e6eeea;border-radius:8px;text-align:center;font:italic 21px/1.6 Georgia,serif;margin:14px 0}details{border-bottom:1px solid #cad7d1;padding:12px 0}summary{cursor:pointer;font-weight:600}details p{padding:10px 16px 0;margin:0}code{color:#a04127;font-size:14px;direction:ltr;display:inline-block}summary code{margin-left:10px}.panel{padding:26px;background:#e6eeea;border-radius:15px}.panel p:last-child{margin:0}footer{font-size:14px;padding:24px 0}#papers a{display:block;font:600 16px/1.6 Georgia,serif;direction:ltr;text-align:left}#papers article{font-size:15px}.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}a,summary{overflow-wrap:anywhere}
 @media(max-width:850px){.hero,.cols{grid-template-columns:1fr;gap:22px}section{padding:32px 0}nav{gap:6px 15px}nav b{width:100%}figure{padding:15px}body{font-size:16px}.links{grid-template-columns:1fr}.math{font-size:18px}}
+
+section{scroll-margin:12px}section p,section li{max-width:83ch}.tablewrap{max-width:100%;margin:16px 0 24px}table{width:100%;border-collapse:collapse;text-align:right;font-size:16px}th,td{padding:9px 14px;border-bottom:1px solid #cbd4ce}th{background:#193c45;color:white}tr:nth-child(odd){background:#eef1eb}td:first-child{font-weight:600;color:#006861}td[dir=ltr]{text-align:right}section>h3,section>h2:not(:first-child){margin-top:30px}.panel,.flow{margin:22px 0}.flow{text-align:center;background:#102e36;border-radius:16px;padding:22px;color:#7de3ca}.flow b{background:#25464c;padding:9px;border-radius:8px;color:white;display:block;max-width:440px;margin:auto}.flow div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:720px;margin:auto}.flow div b{background:#d6f1e7;color:#173639;width:100%;height:100%;display:grid;align-items:center}.flow span{font-size:22px}sub,sup{font-size:.72em}.math{overflow-wrap:anywhere}.hero>*,.cols>*{min-width:0}nav{gap:7px 17px}
+@media(max-width:600px){th,td{padding:7px 5px;font-size:14px}ol,ul{padding-right:21px}.panel,.flow{padding:14px}.flow div{gap:5px;font-size:13px}.flow b{padding:6px}.math{font-size:16px;padding:10px 4px}nav{font-size:14px}}
 </style></head>
-<body><nav><b dir="ltr">FSR / TRSI</b><a href="#model">مدل ریاضی</a><a href="#results">یافته‌ها</a><a href="#questions">پرسش‌ها</a><a href="#hyp">فرضیه‌ها</a><a href="#papers">پیشینه</a><a href="#reports">گزارش‌ها</a></nav>
-<main><section class="hero"><div><div class="tag">ساختارهای بنیادی واقعیت · پژوهش محاسباتی</div>
+<body><nav><b dir="ltr">FSR / TRSI</b><a href="#states">مسیر و حالت</a><a href="#snapshot">هویت</a><a href="#experiments">آزمایش‌ها</a><a href="#metrics">معیارها</a><a href="#model">مدل ریاضی</a><a href="#results">یافته‌ها</a><a href="#questions">پرسش‌ها</a><a href="#hyp">فرضیه‌ها</a><a href="#papers">پیشینه</a><a href="#reports">گزارش‌ها</a></nav>
+<main><section class="hero" id="idea"><div><div class="tag">ساختارهای بنیادی واقعیت · پژوهش محاسباتی</div>
 <h1>زمان، برگشت‌پذیری<br>و هویت حالت</h1>
-<h3>اگر از همان راه برگردیم، به همان لحظه می‌رسیم؟</h3>
-<p>روی یک موج سینوسی حرکت می‌کنیم. از صفر به قله می‌رسیم و دوباره به صفر می‌رسیم. اگر فقط ارتفاع را بدانیم، از کجا بفهمیم از قله گذشته‌ایم یا راه رفته را برگشته‌ایم؟</p>
-<p>پژوهش TRSI از این مثال شروع می‌کند و می‌پرسد چه اطلاعاتی برای تشخیص دو تاریخچه لازم است، به‌ویژه وقتی حافظهٔ ناظر هم به حالت قبلی برمی‌گردد.</p>
+<h3>اگر بتوانیم گذشته را ببینیم، به آن برگشته‌ایم؟</h3>
+<p>فرض کنید در لحظهٔ سوم، تصویر کاملی از لحظهٔ دوم را باز می‌کنیم. ما هنوز در لحظهٔ سوم هستیم و اکنون اطلاعاتی از گذشته داریم. ایدهٔ این پژوهش از همین فاصله بین «دیدن گذشته» و «بازگشت به گذشته» شکل گرفت.</p>
+<p>حالا یک گام جلوتر برویم. اگر بتوانیم به‌جای دیدن تصویر، خود جهان را با تمام جزئیاتش به آن حالت برگردانیم، چه چیزی مشخص می‌کند که به همان لحظه رسیده‌ایم؟</p>
+<a href="#origin">از پرسش تا مدل جهان ↓</a></div>
+<figure><div class="flex"><b>یک اتاق، سه لحظه</b><small dir="ltr">Snapshot · 02</small></div>
+<svg viewBox="0 0 480 182" role="img" aria-label="سه تصویر متوالی از حرکت یک توپ. در گام سوم می‌توان تصویر دوم را مشاهده کرد.">
+<g transform="translate(6 22)"><rect width="146" height="122" rx="10" stroke="#587178" fill="#193c45"/><path d="M12 91H134" stroke="#88a8ac"/><circle id="ball0" cx="28" cy="77" r="14" fill="#94afbb"/><text x="73" y="33" fill="white" text-anchor="middle" font-family="monospace">U₁</text><text x="73" y="148" fill="#cee6e0" text-anchor="middle" font-size="15">گام ۱</text></g><g transform="translate(166 22)"><rect width="146" height="122" rx="10" stroke="#ffb16d" fill="#193c45"/><path d="M12 91H134" stroke="#88a8ac"/><circle id="ball1" cx="73" cy="77" r="14" fill="#ffb16d"/><text x="73" y="33" fill="white" text-anchor="middle" font-family="monospace">U₂</text><text x="73" y="148" fill="#cee6e0" text-anchor="middle" font-size="15">گام ۲</text></g><g transform="translate(326 22)"><rect width="146" height="122" rx="10" stroke="#72e4ce" fill="#193c45"/><path d="M12 91H134" stroke="#88a8ac"/><circle id="ball2" cx="118" cy="77" r="14" fill="#72e4ce"/><text x="73" y="33" fill="white" text-anchor="middle" font-family="monospace">U₃</text><text x="73" y="148" fill="#cee6e0" text-anchor="middle" font-size="15">گام ۳</text></g></svg>
+<div class="flex"><button id="viewPast" aria-pressed="true">مشاهدهٔ تصویر دوم</button><button id="restorePast" aria-pressed="false">بازیابی مکان توپ</button></div>
+<figcaption id="snapText" aria-live="polite">در گام سوم، تصویر نارنجی را می‌خوانیم. توپ سبز در جای خود می‌ماند.</figcaption>
+<small>این نمایش فقط مکان توپ را تغییر می‌دهد. شمارهٔ گام، ثبت بیرونی آزمایش است.</small></figure></section>
+<section id="terms"><h2>وقتی می‌گوییم «برگشت»، منظورمان چیست؟</h2>
+<div class="tablewrap"><table><tr><th scope="col">مفهوم</th><th scope="col">تعریف</th><th scope="col">مثال</th></tr><tr><td>تکرار <bdi>Repetition</bdi></td><td>یک مقدار یا الگو دوباره دیده می‌شود.</td><td>ساعت دوباره عدد ۱۲ را نشان می‌دهد.</td></tr><tr><td>بازگشت <bdi>Recurrence</bdi></td><td>سیستم پس از خروج، دوباره به حالت یا ناحیهٔ تعریف‌شده برمی‌گردد.</td><td>آونگ پس از یک دوره به همان مکان و سرعت می‌رسد.</td></tr><tr><td>وارونگی <bdi>Reversal</bdi></td><td>جهت پیمایش عوض می‌شود و در حالت دقیق، نقاط مسیر به ترتیب معکوس طی می‌شوند.</td><td>توپ از همان راهی که آمده برمی‌گردد.</td></tr></table></div>
+<p>در هر مثال باید بگوییم چه چیزی را مقایسه می‌کنیم. برای یک ساعت، برابری عدد روی صفحه با برابری همهٔ اجزای جهان دو ادعای متفاوت است.</p></section><section class="hero" id="waveDemo"><div><h2>اگر از همان راه برگردیم، به همان لحظه می‌رسیم؟</h2><p>روی یک موج سینوسی حرکت می‌کنیم. از صفر به قله می‌رسیم و دوباره به صفر می‌رسیم. اگر فقط ارتفاع را بدانیم، از کجا بفهمیم از قله گذشته‌ایم یا راه رفته را برگشته‌ایم؟</p>
+<p>پژوهش TRSI این ایده را با موج می‌آزماید و می‌پرسد چه اطلاعاتی برای تشخیص دو تاریخچه لازم است، به‌ویژه وقتی حافظهٔ ناظر هم به حالت قبلی برمی‌گردد.</p>
 <div class="flex"><a class="btn" href="reports/final/FINAL_RESEARCH_REPORT.pdf">گزارش پژوهش (PDF)</a><a href="https://github.com/MHBLabs/TRSI">کد و داده‌ها در GitHub</a></div></div>
 <figure><div class="flex"><b>دو مسیر روی یک موج</b><small dir="ltr">y = sin(x)</small></div>
 <svg viewBox="0 0 500 218" role="img" aria-label="مقایسه دو نقطه در فاصله یکسان در دو سوی نقطه شروع روی موج سینوسی">
@@ -26,7 +40,96 @@
 <div class="flex"><label for="d">فاصله از شروع</label><div><button id="peak" aria-pressed="true">از قله</button> <button id="zero" aria-pressed="false">از صفر</button></div></div>
 <input type="range" dir="ltr" id="d" min="0" max="90" value="60" aria-label="فاصلهٔ زاویه‌ای به درجه">
 <div dir="ltr" id="readout"></div><figcaption id="caption" aria-live="polite"></figcaption><small>نمایش آموزشی تعاملی · فاصله را تغییر دهید و هر دو مبدأ را امتحان کنید.</small></figure></section>
-<section id="model"><div class="tag">۰۱ / از ایده تا معادله</div><h2>یک ارتفاع، دو مسیر</h2>
+<section id="states"><h2>قدم به قدم روی موج سینوسی</h2>
+<p>مسیر هندسی <bdi>y = sin(x)</bdi> را در نظر بگیریم. در هر گام، مختصات افقی را به اندازهٔ <bdi>π/2</bdi> رادیان زیاد می‌کنیم. برچسب‌های S در جدول، نقاط مسیر رفت را مشخص می‌کنند. برای توصیف حالت کامل حرکت، سرعت را هم اضافه خواهیم کرد.</p>
+<div class="tablewrap"><table><tr><th scope="col">نقطه</th><th scope="col">موقعیت x</th><th scope="col">ارتفاع y</th><th scope="col">حرکت</th></tr><tr><td dir="ltr">S₀</td><td dir="ltr">0</td><td dir="ltr">0</td><td>شروع</td></tr><tr><td dir="ltr">S₁</td><td dir="ltr">π/2</td><td dir="ltr">1</td><td>رسیدن به قله</td></tr><tr><td dir="ltr">S₂</td><td dir="ltr">π</td><td dir="ltr">0</td><td>عبور از صفر</td></tr><tr><td dir="ltr">S₃</td><td dir="ltr">3π/2</td><td dir="ltr">−1</td><td>رسیدن به کمینه</td></tr><tr><td dir="ltr">S₄</td><td dir="ltr">2π</td><td dir="ltr">0</td><td>پایان یک دوره</td></tr><tr><td dir="ltr">S₅</td><td dir="ltr">5π/2</td><td dir="ltr">1</td><td>قلهٔ بعدی</td></tr><tr><td dir="ltr">S₆</td><td dir="ltr">3π</td><td dir="ltr">0</td><td>عبور بعدی از صفر</td></tr></table></div>
+<p>از گام اول تا سوم، ارتفاع از ۱ به صفر و سپس به منفی ۱ می‌رسد، اما x از π/2 به 3π/2 افزایش می‌یابد. هنوز رو به جلو می‌رویم.</p>
+<div class="math">dx/dt &gt; 0 &nbsp; · &nbsp; dy/dt = cos(x) dx/dt</div>
+<p>علامت تغییر ارتفاع به شیب موج بستگی دارد. <strong>کاهش مقدار یک متغیر به معنای معکوس شدن مسیر تحول سیستم نیست.</strong></p>
+<h3>اگر واقعاً مسیر را معکوس کنیم چه اتفاقی می‌افتد؟</h3>
+<p>در نقطهٔ S₄ دو انتخاب داریم. با ادامهٔ حرکت به S₅ می‌رسیم. برای برگشت باید x را کم کنیم و قدم‌های قبلی را به ترتیب عکس برداریم.</p>
+<div class="cols"><article>مسیر رفت<div class="math">S₀ → S₁ → S₂ → S₃ → S₄</div></article><article>نقاط مسیر برگشت<div class="math">S₄ → S₃ → S₂ → S₁ → S₀</div></article></div>
+<h3>مسئلهٔ هویت حالت (State)</h3>
+<p>اگر <bdi>S = (x, y, vₓ)</bdi> باشد، برای رسیدن دوباره به کمینه با همان تندی افقی <bdi>v &gt; 0</bdi> داریم</p>
+<div class="math">S₃ = (3π/2, −1, +v)<br>S′₃ = (3π/2, −1, −v)<br>S′₃ ≠ S₃</div>
+<p>هر دو بار از همان نقطه می‌گذریم، اما اگر حرکت را ادامه دهیم، یک بار به سمت راست و بار دیگر به سمت چپ می‌رویم. پس در توصیف کامل‌تر، مسیر برگشت را با علامت پریم مشخص می‌کنیم.</p>
+<div class="math">S₄ → S′₃ → S′₂ → S′₁ → S′₀</div>
+<h3>اگر تمام متغیرها را هم بازیابی کنیم چه؟</h3>
+<p>فرض کنیم همهٔ متغیرهای حالت، از تکانه و انرژی تا حافظه و وضعیت محیط، دقیقاً بازیابی شوند. اگر زمان برچسب بیرونی باشد، می‌توان نوشت</p>
+<div class="math">S(t₁) = S(t₂) &nbsp; , &nbsp; t₁ ≠ t₂</div>
+<p>دو رخداد در زمان‌های متفاوت می‌توانند وضعیت فیزیکی کاملاً یکسانی داشته باشند. <strong>اما آیا واقعاً یک رخدادند؟</strong></p>
+<div class="cols"><article><h3>هویت کیفی · Qualitative Identity</h3>دو مورد در همهٔ ویژگی‌های مورد مقایسه یکسان‌اند. دو نسخهٔ یک فایل می‌توانند بیت به بیت برابر باشند.</article><article><h3>هویت عددی · Numerical Identity</h3>هر دو اشاره به یک مصداق واحد برمی‌گردند. دو نام برای همان فایل، تنها یک فایل را مشخص می‌کنند. «عددی» اینجا دربارهٔ یکی بودن مصداق است.</article></div>
+<p><strong>بازیابی تمام ویژگی‌های یک وضعیت، به‌تنهایی اثبات نمی‌کند که به همان رخداد گذشته بازگشته‌ایم.</strong></p></section>
+<section id="snapshot"><h2>فرضیهٔ تصویر لحظه‌ای (Snapshot)</h2>
+<p>هر تصویر لحظه‌ای ثبت اطلاعات جهان در یک مرحله است. خواندن U₂ از درون U₃ یک مشاهده در مرحلهٔ سوم است. اکنون فرض کنیم بتوانیم خود تحولات را هم معکوس کنیم. پریم فقط برچسب مسیر برگشت است و دربارهٔ برابری حالت‌ها پیش‌داوری نمی‌کند.</p>
+<div class="math">U₀ → U₁ → U₂ → U₃<br>U₃ → U′₂ → U′₁ → U′₀</div>
+<div class="cols"><article><h3>فرضیهٔ A · بازگشت واقعی</h3><div class="math">U′₂ = U₂</div>جهان به همان وضعیت قبلی بازمی‌گردد. برای نتیجه‌گیری دربارهٔ یکی بودن خود رخدادها هنوز به استدلال بیشتری نیاز داریم.</article>
+<article><h3>فرضیهٔ B · رخداد تازه با وضعیت قبلی</h3><div class="math">U′₂ ≡<sub>physical</sub> U₂<br>Event(U′₂) ≠ Event(U₂)</div>جهان وضعیت فیزیکی قبلی را بازتولید می‌کند، اما این بار در جای دیگری از تاریخ جهان.</article></div>
+<p>هر دو برداشت با برابری فیزیکی سازگارند. اگر زمان را مستقل از حالت سیستم در نظر بگیریم، برداشت B فعلاً برای ما دفاع‌پذیرتر است. این ترجیح به فرض استقلال زمان وابسته است.</p>
+<h3>تناقض ظاهری · برای برگشتن هم زمان لازم است</h3>
+<p>اگر معکوس کردن حرکت زمان ببرد، خودِ برگشت نیز یک فرایند زمانی است. مسیر حالت‌ها و شمارندهٔ تحول‌ها را زیر هم ببینید.</p>
+<div class="math" style="font-family:monospace">A → B → C → B → A<br>0 → 1 → 2 → 3 → 4</div>
+<p>سیستم دوباره به A رسیده و چهار تحول رخ داده است. x را موقعیت روی مسیر و τ را پارامتر ترتیب وقوع تحول‌ها می‌گیریم.</p>
+<div class="tablewrap"><table><tr><th scope="col">مسیر</th><th scope="col">تغییر موقعیت</th><th scope="col">تغییر ترتیب</th></tr><tr><td>رفت</td><td><bdi dir="ltr">dx/dτ &gt</td></tr><tr><td> 0</bdi></td><td><bdi dir="ltr">Δτ &gt</td></tr><tr><td> 0</bdi></td></tr><tr><td>برگشت</td><td><bdi dir="ltr">dx/dτ &lt</td></tr><tr><td> 0</bdi></td><td><bdi dir="ltr">Δτ &gt</td></tr><tr><td> 0</bdi></td></tr></table></div>
+<p>افزایش τ را از ابتدا فرض کرده‌ایم. بنابراین این مثال نمی‌تواند برگشت‌ناپذیری بنیادی زمان را اثبات کند.</p>
+<div class="panel"><small lang="en" dir="ltr">Hypothesis — State Reversibility and Temporal Identity</small><h3>فرضیهٔ برگشت‌پذیری وضعیت و هویت زمانی</h3><p>معکوس کردن کامل مسیر تحول یک سیستم می‌تواند وضعیت‌های پیشین آن را بازتولید کند، اما بازتولید یک وضعیت فیزیکی لزوماً به معنای بازگشت به رخداد زمانی متناظر با آن نیست.</p></div>
+<p><strong>اگر تمام جهان، شامل خودمان، حافظه‌مان و تمام اطلاعات موجود در آن، دقیقاً به یک وضعیت قبلی بازگردد و هیچ اثری از مسیر طی‌شده باقی نماند، بر چه اساسی می‌توانیم ادعا کنیم که این یک حالت جدید است؟</strong></p>
+<p>اگر هیچ تفاوت فیزیکی، اطلاعاتی یا مشاهده‌پذیری وجود نداشته باشد، آیا یک لحظه هویتی مستقل دارد؟ این پرسش ما را به مسئلهٔ تقدم زمان بر تغییر و ارتعاش برمی‌گرداند. نوسان را با تغییر در زمان توصیف می‌کنیم و زمان را با شمردن نوسان‌ها می‌سنجیم.</p>
+<h3>آیا زمان باعث می‌شود وضعیت‌های یکسان، رخدادهای متفاوتی باشند، یا تفاوت میان وضعیت‌هاست که اساساً زمان را به وجود می‌آورد؟</h3></section><section id="origin"><h2>سؤال اصلی پژوهش</h2><h3>آیا معکوس کردن تمام تحولات یک سیستم موجب بازگشت به وضعیت پیشین می‌شود یا موجب ایجاد وضعیت جدیدی با ویژگی‌های یکسان می‌شود؟</h3>
+<p>این چهار فرضیه، صورت‌بندی اولیهٔ ایده‌اند. شناسه‌های H1 تا H4 در این جدول با شماره‌های <a href="#hyp">فهرست توسعه‌یافتهٔ ۱۶ فرضیه</a> یکسان نیستند.</p>
+<div class="tablewrap"><table><tr><th scope="col">شناسه</th><th scope="col">فرضیهٔ اولیه</th></tr><tr><td dir="ltr">H1</td><td>تکرار مقادیر یک سیستم برای اثبات بازگشت آن به وضعیت قبلی کافی است.</td></tr><tr><td dir="ltr">H2</td><td>معکوس کردن دقیق مسیر تحول می‌تواند تمام وضعیت‌های مکانی گذشته را بازسازی کند.</td></tr><tr><td dir="ltr">H3</td><td>حتی پس از بازیابی تمام ویژگی‌های فیزیکی جسم، باقی ماندن خاطرهٔ مسیر در ناظر، وضعیت کل سیستم را متفاوت می‌کند.</td></tr><tr><td dir="ltr">H4</td><td>اگر تمام ویژگی‌های فیزیکی و اطلاعاتی جهان بازیابی شوند، ناظر داخلی نمی‌تواند بازگشت واقعی را از تکرار کامل تشخیص دهد.</td></tr></table></div>
+<p>سه فرضیهٔ اول را می‌توان در مدل محاسباتی بررسی کرد. ارزیابی H4 به تعریف ناظر، اطلاعات قابل دسترس و ماهیت زمان وابسته است.</p>
+<h2>مدل‌سازی یک جهان ساده</h2><p>برای شروع، جهان را با پنج مؤلفه توصیف کردیم.</p>
+<div class="tablewrap"><table><tr><th scope="col">مؤلفه</th><th scope="col">نماد</th><th scope="col">کاربرد</th></tr><tr><td>موقعیت</td><td dir="ltr">X</td><td>مکان جسم</td></tr><tr><td>سرعت</td><td dir="ltr">V</td><td>تندی و جهت حرکت</td></tr><tr><td>انرژی</td><td dir="ltr">E</td><td>انرژی سیستم</td></tr><tr><td>حافظه</td><td dir="ltr">M</td><td>اطلاعات مربوط به گذشته</td></tr><tr><td>محیط</td><td dir="ltr">W</td><td>وضعیت سایر اجزای جهان</td></tr></table></div>
+<div class="math">Uₙ = (Xₙ, Vₙ, Eₙ, Mₙ, Wₙ)</div>
+<p>عمداً زمان را در تعریف داخلی حالت قرار ندادیم. اگر برچسب زمان بخشی از هویت حالت باشد، دو زمان متفاوت از ابتدا دو حالت متفاوت می‌سازند و پاسخ پرسش را در تعریف پنهان می‌کنیم. فعلاً n فقط شمارهٔ گام شبیه‌سازی است.</p>
+<p>در مدل مکانیکی با جرم ثابت، تکانه از سرعت و انرژی از مکان و سرعت به دست می‌آید. به همین دلیل در <a href="#model">صورت‌بندی محاسباتی</a>، انرژی را می‌توان جداگانه محاسبه کرد.</p>
+<h3>معماری پیشنهادی شبیه‌ساز</h3>
+<div class="flow" aria-label="جریان داده در شبیه‌ساز"><b>حالت اولیه و قوانین حرکت</b><span>↓</span><b>موتور شبیه‌سازی و اجرای مسیر رفت</b><span>↙　↓　↘</span><div><b>ثبت تصاویر لحظه‌ای</b><b>کنترل وارونگی و اجرای برگشت</b><b>ناظر و حافظه</b></div><span>↘　↓　↙</span><b>مقایسهٔ گام‌های متناظر</b><span>↓</span><b>اختلاف فیزیکی، تفاوت اطلاعات و تحلیل هویت</b></div></section>
+<section id="experiments"><h2>پنج آزمایش برای پیگیری ایده</h2><p>شماره‌های این بخش ترتیب آزمایش‌های پیشنهادی‌اند. در اجرای پروژه بعضی از آن‌ها به چند فاز تقسیم شدند.</p>
+<h3>۱ · موج سینوسی</h3>
+<div class="math">y = sin(x)<br>xₙ₊₁ = xₙ + Δx &nbsp; (Δx &gt; 0)<br>xₙ₊₁ = xₙ − Δx</div>
+<p>در رفت یک گام به x اضافه می‌کنیم و در برگشت همان اندازه کم می‌کنیم. با اندازهٔ گام π/2، تا پایان دورهٔ اول در S₄ هر سه سناریو مشترک‌اند.</p>
+<article><b>A · ادامهٔ حرکت عادی</b><div class="math">0 → 1 → 0 → −1 → 0 → 1 → 0 → −1 → 0</div>ارتفاع دوباره صفر می‌شود و x تا 4π پیش می‌رود.</article>
+<article><b>B · معکوس کردن حرکت</b><div class="math">0 → 1 → 0 → −1 → 0 → −1 → 0 → 1 → 0</div>به مکان آغازین می‌رسیم و سرعت افقی خلاف جهت اولیه است.</article>
+<article><b>C · بازیابی تصویر ذخیره‌شده</b><div class="math">S₄ → S₀</div>همهٔ متغیرهای ذخیره‌شدهٔ S₀ را مستقیماً بارگذاری می‌کنیم. هیچ‌یک از نقاط میانی برگشت طی نمی‌شوند.</article>
+<h3>آزمایش مقدماتی با ۱۰۰۱ نمونه</h3>
+<p>در پایتون، فاصلهٔ زاویه‌ای را از صفر تا زاویهٔ شروع در ۱۰۰۰ گام مساوی تغییر دادیم. در هر نمونه، ارتفاع را با برگشت ایدئال مقایسه کردیم. در آزمون خطا، تندی برگشت ۹۹٪ تندی رفت بود.</p>
+<div class="tablewrap"><table><tr><th scope="col">روش</th><th scope="col">نقطهٔ شروع</th><th scope="col">بیشینهٔ اختلاف ارتفاع</th></tr><tr><td>بازگشت دقیق</td><td dir="ltr">2π</td><td dir="ltr">0</td></tr><tr><td>ادامهٔ حرکت رو به جلو</td><td dir="ltr">2π</td><td dir="ltr">2</td></tr><tr><td>بازگشت با ۱٪ خطای سرعت</td><td dir="ltr">2π</td><td dir="ltr">0.06279</td></tr><tr><td>بازگشت دقیق</td><td dir="ltr">π/2</td><td dir="ltr">0</td></tr><tr><td>ادامهٔ حرکت رو به جلو</td><td dir="ltr">π/2</td><td>تقریباً صفر</td></tr></table></div>
+<p>در ردیف آخر، اختلاف محاسباتی حدود <bdi dir="ltr">3.61 × 10⁻¹⁶</bdi> و اختلاف ریاضی دقیقاً صفر است. این آزمون مقدماتی با تنظیمات استاندارد فاز اول تفاوت دارد.</p>
+<div class="math">sin(π/2 + x) = sin(π/2 − x)</div>
+<p>از قله، با تندی‌های برابر، ناظری که فقط ارتفاع را می‌بیند حتی با دیدن تمام ادامهٔ مسیر هم نمی‌تواند دو جهت را تشخیص دهد. <strong>ممکن است دو فرایند متفاوت، اطلاعات مشاهده‌پذیر کاملاً یکسانی تولید کنند.</strong></p>
+<h3>۲ · نوسانگر فیزیکی</h3>
+<p>جسمی با جرم m را به فنری با ثابت k متصل می‌کنیم. x فاصلهٔ علامت‌دار از نقطهٔ تعادل و v سرعت جسم است.</p>
+<div class="math">m d²x/dt² = −kx &nbsp; · &nbsp; S = (x, v)<br>E = ½mv² + ½kx²</div>
+<ol><li>مکان و سرعت اولیه را تعیین می‌کنیم.</li><li>در طرح اولیه، حرکت را ۱۰۰۰ گام جلو می‌بریم.</li><li>تصویر تمام گام‌های رفت را نگه می‌داریم.</li><li>علامت سرعت را عوض می‌کنیم.</li><li>با همان قوانین ۱۰۰۰ گام دیگر پیش می‌رویم.</li><li>هر حالت برگشت را با گام متناظر در رفت مقایسه می‌کنیم.</li></ol>
+<div class="math">x<sub>reverse</sub>(t) = x<sub>forward</sub>(T − t)<br>v<sub>reverse</sub>(t) = −v<sub>forward</sub>(T − t)</div>
+<p>در نوسانگر ایدئال، مکان‌ها برمی‌گردند و سرعت‌ها قرینه می‌شوند. اگر سرعت اولیه صفر نباشد، برای بازیابی کامل حالت آغازین یک بار دیگر باید سرعت را وارونه کنیم. اینجا تفاوت بازپیمایی مسیر، بازیابی حالت و وارونگی زمانی روشن می‌شود. در فاز دوم برای سنجش همگرایی از چند تعداد گام متفاوت استفاده شد.</p>
+<h3>۳ · افزودن حافظه و ناظر</h3><p>داخل جهان یک عامل قرار می‌دهیم. پس از بازیابی جسم، جداگانه تصمیم می‌گیریم کدام ثبت‌ها در حافظه و محیط باقی بمانند.</p>
+<div class="tablewrap"><table><tr><th scope="col">سناریو</th><th scope="col">جسم</th><th scope="col">حافظهٔ ناظر</th><th scope="col">محیط</th></tr><tr><td dir="ltr">A</td><td>بازیابی</td><td>حفظ</td><td>حفظ</td></tr><tr><td dir="ltr">B</td><td>بازیابی</td><td>بازیابی</td><td>حفظ</td></tr><tr><td dir="ltr">C</td><td>بازیابی</td><td>حفظ</td><td>بازیابی</td></tr><tr><td dir="ltr">D</td><td>بازیابی</td><td>بازیابی</td><td>بازیابی</td></tr></table></div>
+<p>در A ناظر می‌تواند از خاطره یا اثر محیطی کمک بگیرد. در B فقط محیط و در C فقط حافظه سرنخ باقی می‌گذارد. در D با بازیابی کامل و قوانین یکسان، مدرک داخلی برای تشخیص باقی نمی‌ماند.</p>
+<p>مدل اولیه از عامل قاعده‌محور استفاده می‌کند. در ادامه می‌توان از ایده‌های پروژهٔ ACSR برای تمایز خاطرهٔ یک اتفاق مشخص، یعنی حافظهٔ رویدادی (Episodic Memory)، و دانش کلی دربارهٔ جهان، یعنی حافظهٔ معنایی (Semantic Memory)، استفاده کرد.</p>
+<h3>۴ · جهان چندذره‌ای</h3><p>در طرح اولیه، ۱۰۰۰ ذره در یک جعبه حرکت می‌کنند و با هم برخورد دارند. برای جرم‌های معلوم، مکان و سرعت هر ذره را در دو بعد ثبت می‌کنیم.</p>
+<div class="math">U = {(xᵢ, yᵢ, v<sub>xi</sub>, v<sub>yi</sub>)}<sub>i=1</sub><sup>N</sup></div>
+<ul><li>وارونگی سرعت تمام ذرات را با وارونگی ۹۹۹ ذره از ۱۰۰۰ ذره مقایسه کنیم.</li><li>خطای کوچک سرعت، اصطکاک و نویز تصادفی را جداگانه اضافه کنیم.</li><li>تعداد ذرات را افزایش دهیم و تغییرات آنتروپی اشغال سلول‌های شبکه را با مرزبندی مشخص بسنجیم.</li></ul>
+<p><strong>آنچه اجرا شد</strong> زنجیرهٔ فنری با اندازه‌های مختلف تا ۱۰۰۰ ذره و یک نگاشت آشوبناک جداگانه بود. جعبهٔ برخوردی و سناریوی دقیق ۹۹۹ از ۱۰۰۰ در حد طرح باقی مانده‌اند.</p>
+<p>پارادوکس لوشمیت (Loschmidt’s Paradox) مسئلهٔ سازگاری برگشت‌پذیری میکروسکوپی (Microscopic Reversibility) با پیکان زمان (Arrow of Time) را مطرح می‌کند. پژواک لوشمیت (Loschmidt Echo) و نظریهٔ آشوب (Chaos Theory) ما را به حساسیت بازگشت به خطا می‌رسانند. در بازگشت پوانکاره (Poincaré Recurrence) می‌پرسیم سیستم تحت چه شرایطی خودبه‌خود دوباره به نزدیکی حالت قبلی می‌رسد.</p>
+<h3>۵ · آیا زمان باید متغیر مستقلی باشد؟</h3>
+<div class="cols"><article><b>مدل A · زمان بنیادی (Fundamental Time)</b><div class="math">S(t + Δt) = F(S(t), Δt)</div>در این مدل، زمان پارامتری مستقل است. حتی برای حالتی ثابت می‌توان مقدار پارامتر را افزایش داد.</article><article><b>مدل B · زمان رابطه‌ای (Relational Time)</b><div class="math">S<sub>system</sub> = F(S<sub>clock</sub>)</div>تغییرات یک زیرسیستم مثل نوسانگر، ساعت سیستم دیگر است. برای رفع ابهام خوانش‌های تکراری ممکن است جهت، فاز، تعداد چرخه‌ها یا مرجع دیگری لازم باشد.</article></div>
+<div class="tablewrap"><table><tr><th scope="col">پرسش</th><th scope="col">مدل A</th><th scope="col">مدل B</th></tr><tr><td>زمان مستقل از تغییر تعریف می‌شود؟</td><td>بله</td><td>خیر</td></tr><tr><td>اگر همهٔ تغییرات متوقف شوند چه می‌شود؟</td><td>پارامتر می‌تواند پیش برود.</td><td>ساعت داخلی هم می‌ایستد.</td></tr><tr><td>بازگشت حالت قابل تعریف است؟</td><td>بله</td><td>بله</td></tr><tr><td>ناظر داخلی تفاوت را تشخیص می‌دهد؟</td><td>نیازمند آزمایش</td><td>نیازمند آزمایش</td></tr></table></div>
+<p>برای انتخاب علمی میان دو مدل، باید تحت شرایط یکسان پیش‌بینی‌های مشاهده‌پذیر متفاوتی استخراج کنیم. اجرای شبیه‌سازی به‌تنهایی تعیین نمی‌کند جهان ما از کدام توصیف پیروی می‌کند.</p></section><section id="metrics"><h2>چه معیارهایی را اندازه می‌گیریم؟</h2>
+<div class="tablewrap"><table><tr><th scope="col">معیار</th><th scope="col">کاربرد</th></tr><tr><td dir="ltr">Position Error</td><td>اختلاف موقعیت‌های متناظر</td></tr><tr><td dir="ltr">Velocity Error</td><td>اختلاف سرعت‌ها با توجه به جهت</td></tr><tr><td dir="ltr">Energy Error</td><td>اختلاف انرژی با مقدار مرجع</td></tr><tr><td dir="ltr">Trajectory Error</td><td>خطای کل مسیر</td></tr><tr><td dir="ltr">Memory Difference</td><td>تفاوت محتوای حافظه</td></tr><tr><td dir="ltr">Information Loss</td><td>اطلاعات از دست‌رفته برای ناظر</td></tr><tr><td dir="ltr">Entropy Change</td><td>تغییر آنتروپی با تعریف و مقیاس مشخص</td></tr><tr><td dir="ltr">Return Fidelity</td><td>میزان موفقیت بازسازی</td></tr><tr><td dir="ltr">Observer Accuracy</td><td>سهم تشخیص‌های درست ناظر</td></tr></table></div>
+<p>برای N جفت نمونه، ترتیب داده‌های رفت را برعکس می‌کنیم تا هر نمونهٔ R از برگشت، کنار نمونهٔ متناظر F از رفت قرار گیرد. در فرمول‌های زیر F همین ترتیب هم‌تراز را دارد.</p>
+<div class="math">Eₓ = √[ (1/N) ∑<sub>i=1</sub><sup>N</sup> (xᵢ<sup>R</sup> − xᵢ<sup>F</sup>)² ]<br>Eᵥ = √[ (1/N) ∑<sub>i=1</sub><sup>N</sup> (vᵢ<sup>R</sup> + vᵢ<sup>F</sup>)² ]</div>
+<p>در خطای سرعت، علامت جمع عمدی است. اگر هر دو خطا صفر باشند، مکان‌ها در نمونه‌های مقایسه‌شده برابر و سرعت‌ها قرینه‌اند. برای بررسی برابری مستقیم سرعت، جمع را با تفاضل جایگزین می‌کنیم. برای برابری کل حالت، سایر مؤلفه‌ها هم باید مقایسه شوند.</p>
+</section>
+<section id="challenge"><h2>چالش اصلی · چه کسی گام‌ها را می‌شمارد؟</h2>
+<div class="math">U₁₀₀ = U₅₀₀</div>
+<p>برنامه‌نویس از روی گزارش اجرا می‌داند که با گام‌های ۱۰۰ و ۵۰۰ سروکار دارد. اگر همهٔ اطلاعات درونی یکسان باشند، موجود داخل شبیه‌سازی به این تفاوت دسترسی ندارد. ما از بیرون یک ترتیب اضافی می‌بینیم.</p>
+<p>آیا جهان واقعی هم چنین ترتیب خارجی‌ای دارد؟ آیا وجود آن ضروری است؟ شبیه‌سازی به‌تنهایی وجود چنین زمانی را اثبات نمی‌کند، اما کمک می‌کند ببینیم کدام پیش‌بینی‌ها به فرض آن وابسته‌اند.</p>
+<div class="panel"><h3>سه پرسش راهنما</h3><ol><li>آیا هویت یک حالت صرفاً با محتوای آن تعیین می‌شود یا تاریخچهٔ رسیدن به آن نیز بخشی از هویت آن است؟</li><li>آیا بدون حافظه و اطلاعات باقی‌مانده از گذشته، می‌توان جهت زمان را تشخیص داد؟</li><li>آیا زمان برای وقوع تغییر ضروری است یا از روابط میان تغییرات پدید می‌آید؟</li></ol></div>
+<p>مسیر پیشنهادی آزمایشگاه تعاملی از موج سینوسی آغاز می‌شود. حرکت را متوقف یا معکوس کنیم، تصویر لحظه‌ای بگیریم، حافظه را تغییر دهیم و حالت‌ها را گام‌به‌گام مقایسه کنیم. سپس قوانین فیزیکی و پیچیدگی جهان را افزایش دهیم. نسخهٔ فعلی بخشی از این امکانات را در اجرای محلی فراهم می‌کند.</p>
+<a href="https://github.com/MHBLabs/TRSI#readme">راهنمای اجرای آزمایشگاه محلی</a></section><section id="model"><div class="tag">۰۱ / از ایده تا معادله</div><h2>یک ارتفاع، دو مسیر</h2>
 <p>اگر از قله به اندازهٔ یکسان به چپ و راست برویم، ارتفاع در هر دو مسیر برابر است. حتی یک فیلم کامل از تغییرات ارتفاع هم جهت حرکت را مشخص نمی‌کند. اگر حرکت را از صفر شروع کنیم، علامت ارتفاع می‌تواند جهت را آشکار کند.</p>
 <div class="cols"><article><h3>ناظر چه چیزی می‌بیند؟</h3>
 <div class="math">sin(π/2 + δ) = sin(π/2 − δ)</div>
@@ -102,6 +205,12 @@
 </main><footer dir="ltr">MHBLabs · Fundamental Structures of Reality / Time, Reversibility and State Identity</footer>
 <script>
 const el=id=>document.getElementById(id),pi=Math.PI;
+function snapshot(restore){
+ el('ball2').setAttribute('cx',restore?73:118);
+ el('viewPast').setAttribute('aria-pressed',!restore);el('restorePast').setAttribute('aria-pressed',restore);
+ el('snapText').textContent=restore?'در گام سوم، توپ سبز را به مکان ثبت‌شده در گام دوم بردیم. موقعیت‌ها برابرند و شمارهٔ گام همچنان ۳ است.':'در گام سوم، تصویر نارنجی را می‌خوانیم. توپ سبز در جای خود می‌ماند.'
+}
+el('viewPast').onclick=()=>snapshot(false);el('restorePast').onclick=()=>snapshot(true)
 let origin=pi/2;
 function point(x){return [250+190*x/pi,109-79*Math.sin(x)]}
 function line(id,x,y){el(id).setAttribute('d',Array.from({length:161},(_,i)=>(i?'L':'M')+point(x+(y-x)*i/160)).join(' '))}
