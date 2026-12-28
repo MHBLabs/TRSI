@@ -1,0 +1,16 @@
+id,case,metric,value,questions,hypotheses,manifest
+EXP-01-001,forward,falling steps,64.0,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-002,period,position RMS,2.1599142048388225e-16,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-003,maximum,max split,3.608224830031759e-16,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-004,minimum,max split,1.2490009027033011e-15,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-005,zero,max split,2.0,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-006,arbitrary,max split,1.2748455220283976,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-007,perturbed,position RMS,0.003634676976620036,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-008,snapshot,position RMS,0.0,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-009,linear vs periodic,max split,12.566370614359172,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-010,cosine,max split,1.3600232051658168e-15,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-011,multitone,max split,2.4776571632686757,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-012,asymmetric,max split,2.272023133734502,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-013,damped,max split,0.6850710001166017,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-014,chirp,max split,1.9949010210588873,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-015,projections,max split,3.608224830031759e-16,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
