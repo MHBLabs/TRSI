@@ -33,3 +33,25 @@ function tools(n){
  }
  panel.insertAdjacentHTML('beforeend',`<p><a href="../research/EXPERIMENT_REGISTRY.csv">CSV</a> · <a href="../figures/0${n}.png">PNG</a> · <a href="../reports/final/FINAL_RESEARCH_REPORT.html">گزارش نهایی</a></p>`)
 }
+function inspectCase(n,r) {
+ let block=$('interpret')
+ if(!block){block=document.createElement('section');block.id='interpret';$('detail').before(block)}
+ block.replaceChildren()
+ const d=r.data
+ if(n===4){
+ block.innerHTML='<label>Working <input type=checkbox id=w checked></label> <label>Episodes <input type=checkbox id=e checked></label> <label>Semantic <input type=checkbox id=s checked></label> <label>Environment <input type=checkbox id=t checked></label><p id=knowledge></p>'
+ const score=()=>{let num=0,external=0
+ for(let row of d.trials){let [q,w,e,s,t]=row.slice(7)
+ const decision=Number(($('w').checked&&w===q)||($('e').checked&&e===q)||($('s').checked&&s)||($('t').checked&&t))
+ num+=Number(decision===row[0]);external+=Number(row[6]===row[0])}
+ $('knowledge').textContent='Internal '+num+'/'+d.trials.length+' · external log '+external+'/'+d.trials.length}
+ block.querySelectorAll('input').forEach(el=>el.onchange=score);score()
+ }
+ if(n===6||n===7){
+ let curves=n===6?[d.reading,d.system,d.aux,d.paths[0]]:[d.source,d.guess]
+ block.innerHTML=(n===6?'Clock · system · second clock · accumulated change':'Source · reconstruction | H(X|Y) = '+d.conditional+' bit · accuracy '+d.accuracy)+'<canvas id=compare width=820 height=230></canvas>'
+ let g=$('compare').getContext('2d'),max=Math.max(1,...curves.flat())
+ curves.forEach((v,j)=>{g.beginPath();g.strokeStyle=['#1767ad','#ea7200','#7045a6','#087751'][j];g.lineWidth=3;g.setLineDash([12,3*j]);v.forEach((x,i)=>g.lineTo(15+780*i/(v.length-1),190-165*x/max));g.stroke()})
+ }
+ if(n===8)block.innerHTML='<a href="../research/HYPOTHESIS_EVALUATION_MATRIX.csv">Hypothesis assessment</a> · <a href="../research/EVIDENCE_MATRIX.csv">Evidence</a> · <a href="../reports/final/FINAL_RESEARCH_REPORT.pdf">PDF</a>'
+}

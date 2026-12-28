@@ -21,11 +21,11 @@ function sine(){
 }
 async function openPage(){
  clearInterval(timer);let n=+nav.value,k=String(n).padStart(2,'0')
- if(!n){view.innerHTML='<pre id=summary></pre>';$('summary').textContent=await get('RESEARCH_STATE.md')+'\n'+await get('research/EXPERIMENT_REGISTRY.csv');return}
+ if(!n){view.innerHTML='<p dir=rtl>آیا بازپیمایی مسیر حالت را بازیابی می‌کند؟ آزمایش‌ها نشان دادند برابری مکان برای برابری تکانه کافی نیست. شواهد محاسباتی‌اند.</p><a href=../research/RESEARCH_QUESTIONS.csv>Questions</a> · <a href=../research/HYPOTHESIS_EVALUATION_MATRIX.csv>Hypotheses</a> · <a href=../reports/final/FINAL_RESEARCH_REPORT.html>گزارش پژوهش</a><pre id=summary></pre>';$('summary').textContent=await get('RESEARCH_STATE.md')+'\n'+await get('research/EXPERIMENT_REGISTRY.csv');return}
  rows=JSON.parse(await get('data/raw/'+k+'.json'))
  if(n===1)sine();else view.innerHTML=''
  view.insertAdjacentHTML('beforeend',`<hr><select id=case></select> <a download href="../data/raw/${k}.json">JSON</a> · <a href="../reports/phase_${k}/PHASE_${k}_REPORT.html">گزارش</a> · <a href="../figures/${k}.svg">SVG</a><img src="../figures/${k}.png"><pre id=detail></pre>`)
- choices('case',rows.map(r=>r.case));$('case').onchange=()=>$('detail').textContent=JSON.stringify(rows[$('case').value],null,2);$('case').onchange();tools(n)
+ choices('case',rows.map(r=>r.case));$('case').onchange=()=>{let r=rows[$('case').value];$('detail').textContent=JSON.stringify(r,null,2);inspectCase(n,r)};$('case').onchange();tools(n)
 }
 choices('nav',['Overview','Signals','Dynamics','Snapshots','Observers','Particles','Clocks','Information','Results']);nav.onchange=openPage;openPage()
 </script></html>

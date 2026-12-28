@@ -23,6 +23,21 @@ def run(c, scale):
             11: np.sin(2 * np.pi * phase / p).round(10),
             12: np.log1p(clock),
         }.get(i, clock)
+        # Event-driven clock model advances only on a tick.
+        relational = None
+        if i in (9, 10):
+            counter = 0
+            samples = []
+            for _ in range(len(n)):
+                cycles, angle = divmod(counter, p)
+                samples.append(cycles * p + angle)
+                counter += 1
+            hidden = np.arange(len(n)) ** 2 if i == 9 else np.arange(len(n))
+            relational = dict(
+                predicted=samples,
+                hidden_parameter=hidden,
+                max_error=max(abs(np.array(samples) - x)),
+            )
         relation = {}
         for a, b in zip(reading, x):
             relation.setdefault(float(a), set()).add(int(b))
@@ -49,6 +64,7 @@ def run(c, scale):
                 paths=paths,
                 dependencies=graph,
                 events=events,
+                relational=relational,
                 relation=[[a, sorted(b)] for a, b in relation.items()],
             ),
         )

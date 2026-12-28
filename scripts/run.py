@@ -51,6 +51,7 @@ for i, (case, (metric, value, data)) in enumerate(zip(config["cases"], rows), 1)
     raw.append(dict(**r, data=data))
 p = write(f"data/raw/{k}.json", raw)
 write(f"results/phase_{k}/summary.json", summary)
+plt.rcParams["svg.hashsalt"] = "FSR-TRSI"
 fig, ax = plt.subplots(1, 2, figsize=(11, 4), layout="constrained")
 module.plot(ax, raw)
 for j, a in enumerate(ax):
@@ -60,7 +61,11 @@ for j, a in enumerate(ax):
         a.legend(fontsize=8)
 (root / "figures").mkdir(exist_ok=True)
 for ext in ("png", "svg"):
-    fig.savefig(root / f"figures/{k}.{ext}", dpi=165)
+    fig.savefig(
+        root / f"figures/{k}.{ext}",
+        dpi=165,
+        metadata={"Date": None} if ext == "svg" else {},
+    )
 manifest = dict(
     phase=k,
     mode=args.mode,

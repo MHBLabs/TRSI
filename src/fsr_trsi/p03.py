@@ -46,6 +46,9 @@ def run(c, scale):
             history = [[0, 1], [1, 1], [1, -1], [0, -1], [0, 1]]
         if i == 6:
             history = [[0, 1]]
+        # Separate trial tokens are external and have no input to the dynamics.
+        reference_event = ("baseline", 0)
+        tested_event = ("branch", i)
         checks = [
             z.q == ref.q,
             z.p == ref.p,
@@ -54,7 +57,7 @@ def run(c, scale):
             (z.m, z.w) == (ref.m, ref.w),
             z.m == ref.m,
             history == [[ref.q, ref.p]],
-            False,
+            tested_event == reference_event,
             save(z, h) == save(ref, g),
         ]
         data = dict(state=asdict(z), comparison=checks, history=history)

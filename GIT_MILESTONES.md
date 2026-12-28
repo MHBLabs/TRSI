@@ -8,3 +8,4 @@ Branch research/fsr-trsi. Remote Actions status independent of Git verification.
 6 cf90a58318ea80d4036afc7393bc7da69b70d6415fc37ea239b303d7a3fe6acf v0.7.0 TAG_VERIFIED
 7 e48774b7ca63c6bc3f43b0360ff8ca7f422f0ba9d0b7b24ef123cb78d4b981cd v0.8.0 TAG_VERIFIED
 8 f1adbfabef4767c2fd4fe8a5fefc99c38fc340fa621bb49cb12df0f67caf0e4e v0.9.0 TAG_VERIFIED
+v0.9.0 CI_FAILED at checkout. Followup cd7026d7 CI_PASSED runs 52208065137, 52208065124, 52208065038.

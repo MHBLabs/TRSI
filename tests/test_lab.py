@@ -46,3 +46,24 @@ def test_pages():
         assert not errors
         b.close()
         server.shutdown()
+
+
+def test_observer_controls():
+    with (
+        ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server,
+        sync_playwright() as pw,
+    ):
+        Thread(target=server.serve_forever, daemon=True).start()
+        b = pw.chromium.launch(
+            executable_path=shutil.which("chromium") or shutil.which("google-chrome")
+        )
+        p = b.new_page()
+        p.goto(f"http://127.0.0.1:{server.server_port}/")
+        p.select_option("#nav", "4")
+        p.wait_for_selector("#knowledge", timeout=5000)
+        assert "Internal 32/32" in p.inner_text("#knowledge")
+        for k in "west":
+            p.click("#" + k)
+        assert "Internal 16/32" in p.inner_text("#knowledge")
+        b.close()
+        server.shutdown()

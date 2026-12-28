@@ -86,3 +86,4 @@ EXP-08-002,analytic grid,order,3.9773079659399406,RQ03 RQ10 RQ12 RQ24,H02 H04 H0
 EXP-08-003,repeated observer,repeat disagreements,0.0,RQ03 RQ10 RQ12 RQ24,H02 H04 H07 H10,data/manifests/08.json
 EXP-08-004,independent decode,max delta,0.0,RQ03 RQ10 RQ12 RQ24,H02 H04 H07 H10,data/manifests/08.json
 EXP-08-005,F reversible logic,logic failures,0.0,RQ03 RQ10 RQ12 RQ24,H02 H04 H07 H10,data/manifests/08.json
+EXP-09-001,traceability audit,question links,33.0,RQ22 RQ23 RQ24,H01 H07 H15,data/manifests/09.json

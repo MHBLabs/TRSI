@@ -19,16 +19,25 @@ def run(c, scale):
         if j == 7:
             y = d[::-1].copy()
         err = np.abs(f(x) - f(y))
+
+        def same(left, right):
+            return np.isclose(left, right, atol=1e-10, rtol=0)
+
+        vx = np.ones_like(d)
+        vy = -vx * (1.001 if j == 6 else 1)
+        pos = same(x, y)
+        amp = same(f(x), f(y))
+        physical = pos & same(vx, vy)
+        full = physical & amp
         observations = np.array(
             [
-                np.isclose(f(x), f(y), atol=1e-10, rtol=0),
-                np.abs(x - y) < 1e-10,
-                x * 0,
-                np.abs(np.cos(x) + np.cos(y)) < 1e-10,
-                x * 0,
-                x * 0,
-            ],
-            bool,
+                amp,
+                pos,
+                physical,
+                amp & same(np.cos(x) * vx, np.cos(y) * vy),
+                full,
+                full & same(np.cumsum(x), np.cumsum(y)),
+            ]
         )
         metric, val = "max split", err.max()
         if j == 0:

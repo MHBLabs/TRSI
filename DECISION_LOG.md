@@ -1,1 +1,2 @@
 Use dimensionless models and keep event labels external. Empty origin bootstrap documented in environment assessment.
+Post-audit clarification after v0.9.0 (original raw files, modules and manifests retained at that tag). Compute signed velocity and event predicates explicitly, log counter predictions and alternative parameter labels for 06-010/011. Rerun 01,03,06. Original scalar endpoints unchanged. SVG timestamps suppressed.
