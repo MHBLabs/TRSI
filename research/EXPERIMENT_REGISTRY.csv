@@ -69,3 +69,15 @@ EXP-06-010,same histories,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H
 EXP-06-011,matched,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
 EXP-06-012,oscillator,ambiguous readings,5.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
 EXP-06-013,aperiodic,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-07-001,full,conditional bits,0.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-002,erase,conditional bits,4.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-003,partial,conditional bits,2.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-004,memory removed,conditional bits,1.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-005,copy to environment,conditional bits,0.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-006,resolution,conditional bits,2.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-007,incomplete reversal,conditional bits,1.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-008,decode,conditional bits,3.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-009,many to one,conditional bits,2.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-010,reversible logic,conditional bits,0.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-011,global vs local,conditional bits,0.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-012,direction,conditional bits,0.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json

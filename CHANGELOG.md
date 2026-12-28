@@ -5,3 +5,4 @@
 4 feat: implement internal observer and memory models
 5 feat: implement multi-particle universe and chaos experiments
 6 feat: implement alternative operational time models
+7 feat: implement information and entropy analysis
