@@ -1,3 +1,4 @@
 0 — framework, original registries and controls.
 1 feat: implement sinusoidal motion and reversal experiments
 2 feat: implement physical dynamical systems
+3 feat: implement snapshot and state identity engine

@@ -20,3 +20,14 @@ EXP-02-003,driven,RK4 q RMS,3.032955130820674e-12,RQ03 RQ04 RQ08 RQ14,H02 H03 H0
 EXP-02-004,linear pendulum,RK4 q RMS,2.212092257532412e-12,RQ03 RQ04 RQ08 RQ14,H02 H03 H04 H09,data/manifests/02.json
 EXP-02-005,pendulum,RK4 q RMS,1.7833414746528766e-12,RQ03 RQ04 RQ08 RQ14,H02 H03 H04 H09,data/manifests/02.json
 EXP-02-006,double pendulum,RK4 q RMS,9.22597841842652e-10,RQ03 RQ04 RQ08 RQ14,H02 H03 H04 H09,data/manifests/02.json
+EXP-03-001,normal,equal predicates,1.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-002,retrace,equal predicates,4.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-003,load,equal predicates,7.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-004,partial,equal predicates,4.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-005,complete,equal predicates,7.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-006,fork,equal predicates,2.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-007,repeat,equal predicates,8.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-008,different history,equal predicates,7.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-009,hidden,equal predicates,5.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-010,deterministic future,equal predicates,7.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-011,random replay,equal predicates,7.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
