@@ -15,3 +15,5 @@ Branch research/fsr-trsi. Research status COMPLETED_WITH_LIMITATIONS for the bou
 |9|1|20|see GIT_MILESTONES.md|synthesis and traceability|
 
 Each row has model or documentation, scientific checks and Persian reports MD/HTML/PDF. No failed or skipped local tests at checkpoints. Tests cumulative. All tags through v0.9.0 verified remotely. No workflows 0–7. Phase 8 workflows initially failed at checkout and all three passed on cd7026d7. See ISSUE_LOG.md. Do not equate tags with full protocol compliance.
+
+Phase 9 dfacd8eb v1.0.0 TAG_VERIFIED, CI_PASSED on push and PR. All 10 remote tag targets matched. PR https://github.com/MHBLabs/TRSI/pull/1 open. Independent local HTTP smoke checks covered all six mechanical models and six particle counts. EXTENDED replay completed with 20 passing tests. STANDARD remains the reporting baseline.

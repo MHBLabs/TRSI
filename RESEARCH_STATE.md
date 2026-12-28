@@ -9,3 +9,4 @@
 7 feat: implement information and entropy analysis — 12 STANDARD cases, 11 passed, 1 warning in 0.75s. MD HTML PDF checked. Finite uniform ensemble, no heat measurements.
 8 test: validate computational research and experimental protocols — 5 STANDARD cases, 16 passed, 1 warning in 3.50s. MD HTML PDF checked. A-E AWAITING_PHYSICAL_DATA. External sources unverified.
 9 research: complete research synthesis and final reports — 1 STANDARD audit. 20 local tests passed. 24 questions, 16 assessments. MD HTML PDF checked. See ISSUE_LOG.md and RESUME_INSTRUCTIONS.md for outstanding work.
+Phase 9 published at dfacd8eb. See GIT_MILESTONES.md for full IDs. Re-run only affected studies following changes. Next external inputs are A–E measurements and primary literature. Further software work in ISSUE_LOG.md.
