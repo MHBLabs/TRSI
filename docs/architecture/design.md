@@ -1,0 +1,1 @@
+Pure model functions → experiment rows → JSON archive and manifests → SQLite index, figures and Persian reports. UI reads the same model data. State never receives run metadata. New FSR programs should namespace their own registries and specify parity maps and observation channels.

@@ -1,0 +1,16 @@
+Equality of observable values is sufficient to establish equality of complete physical states.|g,Q|noninjective g|one collision
+A reversal of the traversal direction can reproduce the previous configuration trajectory in reverse order.|Q,P|drag|path mismatch in reversible control
+Two configurations with identical positions and opposite nonzero momenta represent different instantaneous physical states.|P|ignore parity|equal signed P
+A complete modeled state can be restored under appropriate mathematical and computational conditions.|U|missing RNG|byte mismatch
+Complete equality of physical states does not necessarily establish identity of historical events.|history|state ontology|requires token convention
+Preserved observer memory can distinguish a restored configuration from an earlier occurrence.|M|false record|chance with reliable flag
+When all internally accessible information is restored and transition laws remain identical, internal observers cannot distinguish the restored situation from the original through internal observations alone.|U,g|external leak|different conditional law
+Environmental records may preserve evidence of an intervening history after a subsystem has been restored.|W|erasure|chance with visible trace
+Small perturbations during reversal may lead to increasing reconstruction errors in chaotic systems.|distance|roundoff|no growth on tested unstable map
+Operational irreversibility may arise from coarse-graining, environmental interaction, and limited information access even when the underlying dynamics are reversible.|H(X given Y)|hidden copy|perfect decoding after projection
+An operational time coordinate can be constructed through correlations between changing physical subsystems.|clock,target|aliasing|multivalued calibrated graph
+Fundamental-time and relational-time models may produce identical observable predictions under particular conditions.|g,clock|clock drift|mismatched aligned outputs
+Periodic processes can provide an operational measurement of elapsed time under appropriate assumptions.|cycles|missed cycle|wrong calibrated interval
+Accumulated changes within a system may define a useful ordering or duration measure under specified conditions.|distance|rescaling|decrease with positive increments
+State equivalence and event identity require separate mathematical definitions.|U,history|identify tokens by state|convention dependent
+Asymmetric records and correlations may provide internal observers with information concerning temporal direction.|record|forgery|chance decoding with faithful record

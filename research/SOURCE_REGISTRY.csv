@@ -1,0 +1,8 @@
+id,authors,title,year,journal,DOI,URL,claim,type,review,access
+S1,Hahn,Spin Echoes,1950,Physical Review,10.1103/PhysRev.80.580,https://doi.org/10.1103/PhysRev.80.580,spin rephasing,article,unverified,unverified
+S2,Landauer,Irreversibility and Heat Generation in the Computing Process,1961,IBM Journal of Research and Development,10.1147/rd.53.0183,https://doi.org/10.1147/rd.53.0183,logical erasure,article,unverified,unverified
+S3,Bennett,Logical Reversibility of Computation,1973,IBM Journal of Research and Development,10.1147/rd.176.0525,https://doi.org/10.1147/rd.176.0525,retained history,article,unverified,unverified
+S4,Page and Wootters,Evolution without evolution: Dynamics described by stationary observables,1983,Physical Review D,10.1103/PhysRevD.27.2885,https://doi.org/10.1103/PhysRevD.27.2885,conditional clock,article,unverified,unverified
+S5,Shannon,A Mathematical Theory of Communication,1948,Bell System Technical Journal,10.1002/j.1538-7305.1948.tb01338.x,https://doi.org/10.1002/j.1538-7305.1948.tb01338.x,entropy,article,unverified,unverified
+S6,Bérut et al.,Experimental verification of Landauer’s principle linking information and thermodynamics,2012,Nature,10.1038/nature10872,https://doi.org/10.1038/nature10872,physical bit,article,unverified,unverified
+S7,Moreva et al.,Time from quantum entanglement: An experimental illustration,2014,Physical Review A,10.1103/PhysRevA.89.052122,https://doi.org/10.1103/PhysRevA.89.052122,conditional observations,article,unverified,unverified

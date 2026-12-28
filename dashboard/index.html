@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>FSR · Time and Reversibility Laboratory</title>
+<style>body{background:#f3f6fa;font:17px/1.6 system-ui;color:#162e44;max-width:1080px;margin:4vw auto;padding:1em}section{border-radius:18px;background:white;padding:2vw;margin:14px 0}button,select,input{font:inherit;border:1px solid #cad6df;border-radius:8px;padding:6px;color:#114967;background:white;max-width:100%}button:hover{background:#cdf}canvas,img{width:100%}pre{overflow:auto;max-height:26em;font-size:14px}a{color:#056761}</style>
+<small>FSR / TRSI · آزمایشگاه زمان و برگشت‌پذیری</small><h1>Time and Reversibility Laboratory</h1>
+<select id="nav"></select><section id="view"></section>
+<script src='/dashboard/tools.js'></script><script>
+const $=id=>document.getElementById(id),view=$('view'),nav=$('nav')
+let timer,rows
+async function get(path){let r=await fetch('../'+path);if(!r.ok)throw Error(path);return r.text()}
+function choices(id,items){$(id).replaceChildren(...items.map((s,i)=>new Option(s,i)))}
+function sine(){
+ view.innerHTML=`<canvas width=960 height=330 id=plot></canvas><div id=state></div><button id=play>Play</button> <button id=rev>Reverse</button> <button id=pause>Pause</button> <button id=reset>Reset</button> <button id=step>Step</button><br>`+['Speed','Frequency','Amplitude','Turn'].map((s,i)=>`<label>${s}<input id=${s} type=range min=1 max=${i===3?128:5} value=${[2,1,1,128][i]}></label>`).join('')
+ let i=0,v=1,ctx=$('plot').getContext('2d'),d=rows[1].data
+ function draw(){let f=+$('Frequency').value,A=+$('Amplitude').value
+ let pt=j=>[25+7*j,165-28*A*Math.sin(f*d.forward[j])]
+ ctx.clearRect(0,0,960,330)
+ for(let end of [128,i]){ctx.beginPath();for(let j=0;j<=end;j++)ctx.lineTo(...pt(j));ctx.strokeStyle=end===128?'#aabccc':v>0?'#1762a9':'#e87500';ctx.lineWidth=4;ctx.stroke()}
+ ctx.beginPath();ctx.arc(...pt(i),9,0,7);ctx.fill()
+ $('state').textContent=`x = ${d.forward[i].toFixed(3)} rad · y = ${(A*Math.sin(f*d.forward[i])).toFixed(3)} · dx/ds = ${v} · ${v>0?'→':'←'} · same x on return, opposite velocity`}
+ function tick(){if(i>=+$('Turn').value)v=-1;if(i===0)v=1;i+=v;draw()}
+ $('step').onclick=tick;$('reset').onclick=()=>{clearInterval(timer);i=0;v=1;draw()};$('rev').onclick=()=>{v=-v;draw()};$('pause').onclick=()=>clearInterval(timer);$('play').onclick=()=>{clearInterval(timer);timer=setInterval(tick,90/$('Speed').value)};view.querySelectorAll('input').forEach(e=>e.oninput=draw);draw()
+}
+async function openPage(){
+ clearInterval(timer);let n=+nav.value,k=String(n).padStart(2,'0')
+ if(!n){view.innerHTML='<p dir=rtl>آیا بازپیمایی مسیر حالت را بازیابی می‌کند؟ آزمایش‌ها نشان دادند برابری مکان برای برابری تکانه کافی نیست. شواهد محاسباتی‌اند.</p><a href=../research/RESEARCH_QUESTIONS.csv>Questions</a> · <a href=../research/HYPOTHESIS_EVALUATION_MATRIX.csv>Hypotheses</a> · <a href=../reports/final/FINAL_RESEARCH_REPORT.html>گزارش پژوهش</a><pre id=summary></pre>';$('summary').textContent=await get('RESEARCH_STATE.md')+'\n'+await get('research/EXPERIMENT_REGISTRY.csv');return}
+ rows=JSON.parse(await get('data/raw/'+k+'.json'))
+ if(n===1)sine();else view.innerHTML=''
+ view.insertAdjacentHTML('beforeend',`<hr><select id=case></select> <a download href="../data/raw/${k}.json">JSON</a> · <a href="../reports/phase_${k}/PHASE_${k}_REPORT.html">گزارش</a> · <a href="../figures/${k}.svg">SVG</a><img src="../figures/${k}.png"><pre id=detail></pre>`)
+ choices('case',rows.map(r=>r.case));$('case').onchange=()=>{let r=rows[$('case').value];$('detail').textContent=JSON.stringify(r,null,2);inspectCase(n,r)};$('case').onchange();tools(n)
+}
+choices('nav',['Overview','Signals','Dynamics','Snapshots','Observers','Particles','Clocks','Information','Results']);nav.onchange=openPage;openPage()
+</script></html>

@@ -1,0 +1,89 @@
+id,case,metric,value,questions,hypotheses,manifest
+EXP-01-001,forward,falling steps,64.0,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-002,period,position RMS,2.1599142048388225e-16,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-003,maximum,max split,3.608224830031759e-16,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-004,minimum,max split,1.2490009027033011e-15,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-005,zero,max split,2.0,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-006,arbitrary,max split,1.2748455220283976,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-007,perturbed,position RMS,0.003634676976620036,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-008,snapshot,position RMS,0.0,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-009,linear vs periodic,max split,12.566370614359172,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-010,cosine,max split,1.3600232051658168e-15,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-011,multitone,max split,2.4776571632686757,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-012,asymmetric,max split,2.272023133734502,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-013,damped,max split,0.6850710001166017,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-014,chirp,max split,1.9949010210588873,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-01-015,projections,max split,3.608224830031759e-16,RQ01 RQ02 RQ04 RQ07 RQ21,H01 H02 H03,data/manifests/01.json
+EXP-02-001,harmonic,RK4 q RMS,2.212092257532412e-12,RQ03 RQ04 RQ08 RQ14,H02 H03 H04 H09,data/manifests/02.json
+EXP-02-002,damped,RK4 q RMS,0.22086281619200493,RQ03 RQ04 RQ08 RQ14,H02 H03 H04 H09,data/manifests/02.json
+EXP-02-003,driven,RK4 q RMS,3.032955130820674e-12,RQ03 RQ04 RQ08 RQ14,H02 H03 H04 H09,data/manifests/02.json
+EXP-02-004,linear pendulum,RK4 q RMS,2.212092257532412e-12,RQ03 RQ04 RQ08 RQ14,H02 H03 H04 H09,data/manifests/02.json
+EXP-02-005,pendulum,RK4 q RMS,1.7833414746528766e-12,RQ03 RQ04 RQ08 RQ14,H02 H03 H04 H09,data/manifests/02.json
+EXP-02-006,double pendulum,RK4 q RMS,9.22597841842652e-10,RQ03 RQ04 RQ08 RQ14,H02 H03 H04 H09,data/manifests/02.json
+EXP-03-001,normal,equal predicates,1.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-002,retrace,equal predicates,4.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-003,load,equal predicates,7.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-004,partial,equal predicates,4.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-005,complete,equal predicates,7.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-006,fork,equal predicates,2.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-007,repeat,equal predicates,8.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-008,different history,equal predicates,7.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-009,hidden,equal predicates,5.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-010,deterministic future,equal predicates,7.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-03-011,random replay,equal predicates,7.0,RQ05 RQ06 RQ07 RQ10,H04 H05 H07 H15,data/manifests/03.json
+EXP-04-001,memory and environment,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-002,environment,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-003,memory,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-004,full restore,accuracy,0.5,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-005,working only,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-006,remove episodic,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-007,remove semantic,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-008,trace,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-009,two readers,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-010,false memory,accuracy,0.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-011,hidden history,accuracy,0.5,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-04-012,external comparison,accuracy,0.5,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-05-001,all,mean return RMS,1.2525553444314662e-16,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-002,except one,mean return RMS,0.22843363749595672,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-003,velocity,mean return RMS,1.5364458100457715e-08,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-004,position,mean return RMS,1.2754675854594789e-08,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-005,precision,mean return RMS,7.711602423299269e-08,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-006,drag,mean return RMS,0.05711596512359544,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-007,noise,mean return RMS,7.850127947269267e-05,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-008,scale,mean return RMS,1.4578374294497473e-16,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-009,duration,mean return RMS,5.3063267326709215e-17,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-010,unstable vs shear,peak gain,526378352.0169491,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-011,integer,mismatches,0.0,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-012,half,mean return RMS,0.7286750210690246,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-013,coarse return,mean return RMS,1.2525553444314662e-16,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-06-001,freeze all,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-002,freeze clock,ambiguous readings,1.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-003,freeze reader,ambiguous readings,1.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-004,reverse clock,ambiguous readings,32.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-005,reverse system,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-006,reverse both,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-007,drift,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-008,reset clock,ambiguous readings,32.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-009,lose count,ambiguous readings,8.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-010,same histories,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-011,matched,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-012,oscillator,ambiguous readings,5.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-06-013,aperiodic,ambiguous readings,0.0,RQ16 RQ17 RQ18 RQ19 RQ20 RQ21,H11 H12 H13 H14,data/manifests/06.json
+EXP-07-001,full,conditional bits,0.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-002,erase,conditional bits,4.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-003,partial,conditional bits,2.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-004,memory removed,conditional bits,1.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-005,copy to environment,conditional bits,0.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-006,resolution,conditional bits,2.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-007,incomplete reversal,conditional bits,1.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-008,decode,conditional bits,3.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-009,many to one,conditional bits,2.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-010,reversible logic,conditional bits,0.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-011,global vs local,conditional bits,0.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-07-012,direction,conditional bits,0.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-08-001,DOP853,max q delta,2.461578829660027e-09,RQ03 RQ10 RQ12 RQ24,H02 H04 H07 H10,data/manifests/08.json
+EXP-08-002,analytic grid,order,3.9773079659399406,RQ03 RQ10 RQ12 RQ24,H02 H04 H07 H10,data/manifests/08.json
+EXP-08-003,repeated observer,repeat disagreements,0.0,RQ03 RQ10 RQ12 RQ24,H02 H04 H07 H10,data/manifests/08.json
+EXP-08-004,independent decode,max delta,0.0,RQ03 RQ10 RQ12 RQ24,H02 H04 H07 H10,data/manifests/08.json
+EXP-08-005,F reversible logic,logic failures,0.0,RQ03 RQ10 RQ12 RQ24,H02 H04 H07 H10,data/manifests/08.json
+EXP-09-001,traceability audit,question links,33.0,RQ22 RQ23 RQ24,H01 H07 H15,data/manifests/09.json
