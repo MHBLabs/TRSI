@@ -1,0 +1,1 @@
+{"questions":"RQ12 RQ13 RQ14 RQ15","hypotheses":"H09 H10 H02","seed":32,"counts":[2,10,50,100,500,1000],"cases":["all","except one","velocity","position","precision","drag","noise","scale","duration","unstable vs shear","integer","half","coarse return"]}

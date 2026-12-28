@@ -3,3 +3,4 @@ Branch research/fsr-trsi. Remote Actions status independent of Git verification.
 1 09169defd0efd3ad5488fc171c07b54efc63608e997566257a038aa3fd1beaeb v0.2.0 TAG_VERIFIED
 2 783d1bd7580e382fafbe33d0d92a9dd9e36976b5d9c7ecccdc1a006fbb342d23 v0.3.0 TAG_VERIFIED
 3 b1b096ab70664b546f789866aaa4dfd0911fd08baf4175bcc10fa9aeb7a3d5ff v0.4.0 TAG_VERIFIED
+4 ea93729a2d2e5873f12b92854f092390c4118d23a4fe91192687987614f480da v0.5.0 TAG_VERIFIED

@@ -43,3 +43,16 @@ EXP-04-009,two readers,accuracy,1.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/man
 EXP-04-010,false memory,accuracy,0.0,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
 EXP-04-011,hidden history,accuracy,0.5,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
 EXP-04-012,external comparison,accuracy,0.5,RQ09 RQ10 RQ11 RQ22,H06 H07 H08 H16,data/manifests/04.json
+EXP-05-001,all,mean return RMS,1.2525553444314662e-16,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-002,except one,mean return RMS,0.22843363749595672,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-003,velocity,mean return RMS,1.5364458100457715e-08,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-004,position,mean return RMS,1.2754675854594789e-08,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-005,precision,mean return RMS,7.711602423299269e-08,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-006,drag,mean return RMS,0.05711596512359544,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-007,noise,mean return RMS,7.850127947269267e-05,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-008,scale,mean return RMS,1.4578374294497473e-16,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-009,duration,mean return RMS,5.3063267326709215e-17,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-010,unstable vs shear,peak gain,526378352.0169491,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-011,integer,mismatches,0.0,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-012,half,mean return RMS,0.7286750210690246,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json
+EXP-05-013,coarse return,mean return RMS,1.2525553444314662e-16,RQ12 RQ13 RQ14 RQ15,H09 H10 H02,data/manifests/05.json

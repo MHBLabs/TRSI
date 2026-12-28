@@ -3,3 +3,4 @@
 2 feat: implement physical dynamical systems
 3 feat: implement snapshot and state identity engine
 4 feat: implement internal observer and memory models
+5 feat: implement multi-particle universe and chaos experiments
