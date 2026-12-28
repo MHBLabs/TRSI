@@ -1,0 +1,24 @@
+Does repetition of observable values establish recurrence of the complete physical state?
+What is the mathematical difference between repetition, recurrence, reversal, and restoration?
+What conditions are necessary and sufficient for exact trajectory reversal?
+Does reversing the direction of motion restore previous physical states?
+Can two equivalent physical states represent distinct historical occurrences?
+Is the history of a state required to determine its identity?
+Does equality of position imply equality of physical state?
+How does momentum affect state identity during reversal?
+What role does observer memory play in detecting reversal?
+Can an observer detect restoration of the entire modeled universe when all internal information is restored?
+Can an external observer distinguish situations that are indistinguishable to internal observers?
+How does information loss affect practical reversibility?
+How do entropy and coarse-graining affect state restoration?
+How does sensitivity to initial conditions affect reversal?
+Can irreversible behavior emerge from reversible dynamics?
+Can a physical clock be constructed entirely from changes and correlations between subsystems?
+Can time be operationally defined without an independent external time parameter?
+What happens to operational time when all modeled changes are frozen?
+Is reversing a clock equivalent to reversing a physical system?
+Can fundamental-time and relational-time models produce different measurable predictions?
+What is the relationship between oscillation, change, and temporal ordering?
+Which aspects of temporal identity are experimentally testable?
+Which aspects remain mathematically, scientifically, or philosophically underdetermined?
+What additional evidence would be required to distinguish the proposed interpretations of time?
