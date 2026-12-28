@@ -81,3 +81,8 @@ EXP-07-009,many to one,conditional bits,2.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/man
 EXP-07-010,reversible logic,conditional bits,0.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
 EXP-07-011,global vs local,conditional bits,0.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
 EXP-07-012,direction,conditional bits,0.0,RQ12 RQ13 RQ15 RQ22,H10 H16,data/manifests/07.json
+EXP-08-001,DOP853,max q delta,2.461578829660027e-09,RQ03 RQ10 RQ12 RQ24,H02 H04 H07 H10,data/manifests/08.json
+EXP-08-002,analytic grid,order,3.9773079659399406,RQ03 RQ10 RQ12 RQ24,H02 H04 H07 H10,data/manifests/08.json
+EXP-08-003,repeated observer,repeat disagreements,0.0,RQ03 RQ10 RQ12 RQ24,H02 H04 H07 H10,data/manifests/08.json
+EXP-08-004,independent decode,max delta,0.0,RQ03 RQ10 RQ12 RQ24,H02 H04 H07 H10,data/manifests/08.json
+EXP-08-005,F reversible logic,logic failures,0.0,RQ03 RQ10 RQ12 RQ24,H02 H04 H07 H10,data/manifests/08.json

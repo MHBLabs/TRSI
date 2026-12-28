@@ -6,3 +6,4 @@
 5 feat: implement multi-particle universe and chaos experiments
 6 feat: implement alternative operational time models
 7 feat: implement information and entropy analysis
+8 test: validate computational research and experimental protocols

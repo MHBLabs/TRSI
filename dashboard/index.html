@@ -2,7 +2,7 @@
 <style>body{background:#f3f6fa;font:17px/1.6 system-ui;color:#162e44;max-width:1080px;margin:4vw auto;padding:1em}section{border-radius:18px;background:white;padding:2vw;margin:14px 0}button,select,input{font:inherit;border:1px solid #cad6df;border-radius:8px;padding:6px;color:#114967;background:white;max-width:100%}button:hover{background:#cdf}canvas,img{width:100%}pre{overflow:auto;max-height:26em;font-size:14px}a{color:#056761}</style>
 <small>FSR / TRSI · آزمایشگاه زمان و برگشت‌پذیری</small><h1>Time and Reversibility Laboratory</h1>
 <select id="nav"></select><section id="view"></section>
-<script>
+<script src='/dashboard/tools.js'></script><script>
 const $=id=>document.getElementById(id),view=$('view'),nav=$('nav')
 let timer,rows
 async function get(path){let r=await fetch('../'+path);if(!r.ok)throw Error(path);return r.text()}
@@ -25,7 +25,7 @@ async function openPage(){
  rows=JSON.parse(await get('data/raw/'+k+'.json'))
  if(n===1)sine();else view.innerHTML=''
  view.insertAdjacentHTML('beforeend',`<hr><select id=case></select> <a download href="../data/raw/${k}.json">JSON</a> · <a href="../reports/phase_${k}/PHASE_${k}_REPORT.html">گزارش</a> · <a href="../figures/${k}.svg">SVG</a><img src="../figures/${k}.png"><pre id=detail></pre>`)
- choices('case',rows.map(r=>r.case));$('case').onchange=()=>$('detail').textContent=JSON.stringify(rows[$('case').value],null,2);$('case').onchange()
+ choices('case',rows.map(r=>r.case));$('case').onchange=()=>$('detail').textContent=JSON.stringify(rows[$('case').value],null,2);$('case').onchange();tools(n)
 }
-choices('nav',['Overview','Signals','Dynamics','Snapshots','Observers','Particles','Clocks','Information']);nav.onchange=openPage;openPage()
+choices('nav',['Overview','Signals','Dynamics','Snapshots','Observers','Particles','Clocks','Information','Results']);nav.onchange=openPage;openPage()
 </script></html>

@@ -7,3 +7,4 @@
 5 feat: implement multi-particle universe and chaos experiments — 13 STANDARD cases, 9 passed, 1 warning in 0.86s. MD HTML PDF checked. Linear springs, separate chaotic map. No hard sphere impacts.
 6 feat: implement alternative operational time models — 13 STANDARD cases, 10 passed, 1 warning in 0.85s. MD HTML PDF checked. Constructed clock correlations only.
 7 feat: implement information and entropy analysis — 12 STANDARD cases, 11 passed, 1 warning in 0.75s. MD HTML PDF checked. Finite uniform ensemble, no heat measurements.
+8 test: validate computational research and experimental protocols — 5 STANDARD cases, 16 passed, 1 warning in 3.50s. MD HTML PDF checked. A-E AWAITING_PHYSICAL_DATA. External sources unverified.
