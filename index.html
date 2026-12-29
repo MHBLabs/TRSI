@@ -248,6 +248,9 @@ function changeLanguage(lang,manual=false){
  const top=target?.getBoundingClientRect().top;
  english=lang==='en';
  document.documentElement.lang=lang;
+ for(const link of document.querySelectorAll('a[href^="dashboard/index.html"]')){
+  link.href='dashboard/index.html?lang='+lang
+ }
  document.documentElement.dir=english?'ltr':'rtl';
  document.title=english?'Time, Reversibility and State Identity | FSR · TRSI':faTitle;
  meta.content=english?'Explore state restoration, path reversal and event identity through interactive snapshots, sine curves and simulation results.':faDescription;
