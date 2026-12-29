@@ -17,14 +17,7 @@ def experiment(args):
         return d
     m = int(args["model"])
     method = args["method"]
-    if (
-        m not in range(6)
-        or method not in ("euler", "rk4", "verlet", "symplectic")
-        or method in ("verlet", "symplectic")
-        and m not in (0, 3, 4)
-    ):
-        raise ValueError()
-    s, f, r, e = simulate(m, 200, eps=float(args["eps"]))
+    s, f, r, e = simulate(m, 200, method=method, eps=float(args["eps"]))
     return dict(metrics=s, F=f, R=r, energy=e)
 
 

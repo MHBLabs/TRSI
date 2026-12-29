@@ -25,7 +25,8 @@ def rebuild(db):
         put("phases", k, m)
         put("configurations", k, m["config"])
         put("software", k, [m["python"], m["numpy"], m["source"]])
-        put("models", k, "src/fsr_trsi/p" + k + ".py")
+        folder = "v1/" if k in ("02", "05") else ""
+        put("models", k, f"src/fsr_trsi/{folder}p{k}.py")
         for r in json.loads(Path(m["dataset"]).read_text()):
             id = r["id"]
             put("runs", id, dict(phase=k, case=r["case"], mode=m["mode"]))

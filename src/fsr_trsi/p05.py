@@ -1,5 +1,29 @@
 import numpy as np
-from scipy.stats import t
+
+
+def first_reentry(frames, width=1.0, atol=1e-10):
+    """Positions of labelled particles. Require exit separately for each test."""
+    if width <= 0 or atol < 0:
+        raise ValueError("Invalid spatial resolution")
+    x0 = frames[0]
+    cells = np.floor(x0 / width)
+    tests = {
+        "cells": lambda x: np.array_equal(np.floor(x / width), cells),
+        "close": lambda x: np.max(np.abs(x - x0)) <= atol,
+        "exact": lambda x: np.array_equal(x, x0),
+    }
+    out = {}
+    for name, inside in tests.items():
+        left = returned = None
+        for i, x in enumerate(frames[1:], 1):
+            if left is None:
+                if not inside(x):
+                    left = i
+            elif inside(x):
+                returned = i
+                break
+        out[name] = dict(exit=left, reentry=returned)
+    return out
 
 
 def chain(seed, n=10, steps=80, kind=0, dtype="float64", spring=0.4, eps=1e-5):
@@ -31,6 +55,14 @@ def chain(seed, n=10, steps=80, kind=0, dtype="float64", spring=0.4, eps=1e-5):
         step()
         F.append(x.copy())
         H.append(entropy())
+    # Matched free control for the coarse-return study, same observation window.
+    if kind == 12:
+        at_turn = x.copy(), v.copy()
+        free = F.copy()
+        for _ in range(steps):
+            step()
+            free.append(x.copy())
+        x[:], v[:] = at_turn
     v *= -1
     if kind == 1:
         v[0] *= -1
@@ -46,6 +78,8 @@ def chain(seed, n=10, steps=80, kind=0, dtype="float64", spring=0.4, eps=1e-5):
         R.append(x.copy())
         H.append(entropy())
     error = np.mean((np.array(R) - F[::-1]) ** 2, axis=(1, 2)) ** 0.5
+    # Count the turning position only once. The intervention is after step T.
+    visits = first_reentry(F + R[1:])
     return dict(
         n=n,
         steps=steps,
@@ -54,14 +88,9 @@ def chain(seed, n=10, steps=80, kind=0, dtype="float64", spring=0.4, eps=1e-5):
         fidelity=np.exp(-(error[-1] ** 2)),
         entropy=H,
         frames=F + R if n <= 10 else [],
-        recurrence=next(
-            (
-                i
-                for i, y in enumerate((F + R)[1:], 1)
-                if np.array_equal(np.floor(y), np.floor(F[0]))
-            ),
-            None,
-        ),
+        recurrence=visits["cells"]["reentry"],
+        visits=visits,
+        free_visits=first_reentry(free) if kind == 12 else None,
     )
 
 
@@ -81,6 +110,8 @@ def maps(k, eps=1e-9):
 
 
 def run(c, scale):
+    from scipy.stats import t
+
     for i in range(13):
         if i == 9:
             a, b = maps(0), maps(1)
@@ -112,7 +143,12 @@ def run(c, scale):
                 d = chain(c["seed"] + j, kind=i, **opt)
                 if not j:
                     sample = d
-                vals.append(float(d["error"][-1]))
+                if i == 12:
+                    def post_turn(visits):
+                        return int((visits["cells"]["reentry"] or 0) > d["steps"])
+                    vals.append(post_turn(d["visits"]) - post_turn(d["free_visits"]))
+                else:
+                    vals.append(float(d["error"][-1]))
             results.append(
                 dict(
                     params=opt,
@@ -124,7 +160,8 @@ def run(c, scale):
                     / np.sqrt(len(vals)),
                 )
             )
-        yield "mean return RMS", results[0]["mean"], results
+        metric = "post-turn first reentry rate difference" if i == 12 else "mean return RMS"
+        yield metric, results[0]["mean"], results
 
 
 def plot(ax, r):

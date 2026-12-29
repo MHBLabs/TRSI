@@ -14,12 +14,10 @@ def test_data():
         assert (
             hashlib.sha256(Path(m["dataset"]).read_bytes()).hexdigest() == m["sha256"]
         )
-        assert (
-            hashlib.sha256(
-                Path("src/fsr_trsi/p" + p.stem + ".py").read_bytes()
-            ).hexdigest()
-            == m["source"]
-        )
+        base = Path("src/fsr_trsi")
+        if p.stem in ("02", "05"):
+            base /= "v1"
+        assert hashlib.sha256((base / f"p{p.stem}.py").read_bytes()).hexdigest() == m["source"]
         assert len(json.loads(Path(m["dataset"]).read_text())) == len(
             m["config"]["cases"]
         )

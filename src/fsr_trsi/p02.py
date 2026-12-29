@@ -14,6 +14,10 @@ def simulate(
     dtype="float64",
     reflect=True,
 ):
+    if model not in range(6) or method not in ("euler", "rk4", "verlet", "symplectic"):
+        raise ValueError("Unknown model or integration method")
+    if method in ("verlet", "symplectic") and model not in (0, 3, 4):
+        raise ValueError("This solver requires a single position-dependent force")
     h = T / n
 
     def rhs(t, u):

@@ -2,6 +2,9 @@
 
 Time, Reversibility and State Identity
 
+**Current interpretation** · [Parent question, hypothesis history and reproducible follow-up](research/LINEAGE.md) · [Question-by-question evidence audit](research/QUESTION_AUDIT.csv) · [FSR](https://mhblabs.github.io/FSR/#trsi)
+The reports and original matrix below preserve the v1 checkpoint. Use the audit to assess the scope of each answer.
+
 ## Fundamental Structures of Reality
 
 [گزارش نهایی](reports/final/FINAL_RESEARCH_REPORT.pdf) · [خلاصه](reports/final/EXECUTIVE_SUMMARY.md) · [Paper draft](reports/final/SCIENTIFIC_PAPER_DRAFT.md) · [Evidence](research/EVIDENCE_MATRIX.csv)
