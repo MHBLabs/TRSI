@@ -1,0 +1,25 @@
+question,hypotheses,experiments,status,scope
+RQ01,H01,EXP-01-003 EXP-01-015,COUNTEREXAMPLE,Two branches at the crest share an output but differ in position and velocity
+RQ02,H01 H02 H04,EXP-01-002 EXP-03-002 EXP-03-003,DEFINITION,Compare a period with retracing and loading
+RQ03,H02,EXP-02-001 EXP-02-002 EXP-02-003,PARTIAL,Reversible flow and matched forcing are controls rather than a universal necessity theorem
+RQ04,H02 H03,EXP-02-001 EXP-03-002,MODEL_ONLY,Positions retrace while nonzero momentum changes sign
+RQ05,H05 H15,EXP-03-008,DEFINITION,Distinct history vertices are stipulated
+RQ06,H04 H05,EXP-03-008 EXP-03-009,DEFINITION,History affects a state only through included data
+RQ07,H03,EXP-02-001,COUNTEREXAMPLE,Matched position with opposite nonzero momentum
+RQ08,H03,EXP-02-001,MODEL_ONLY,Compare signed and reversed momentum separately
+RQ09,H06 H08,EXP-04-001 EXP-04-002 EXP-04-003 EXP-04-010,PARTIAL,Encoded records and false memories. Follow-up adds an unlabelled ring with false positives
+RQ10,H07,EXP-04-004,CONDITIONAL,Identical observation laws imply no discrimination advantage for balanced labels
+RQ11,H07 H08,EXP-04-011 EXP-04-012,DEFINITION,External labels are assigned outside the state
+RQ12,H10,EXP-07-002 EXP-07-009 EXP-07-011,MODEL_ONLY,Conditional information loss under a projection
+RQ13,H10,EXP-07-006 EXP-05-013,PARTIAL,Resolution changes uncertainty. Legacy 05-013 duplicates 05-001 and supplies no independent evidence
+RQ14,H09,EXP-05-010,MODEL_ONLY,Directional sensitivity on the torus. No evidence of chaos in the spring chain
+RQ15,H10,EXP-07-010 EXP-07-011,PARTIAL,Local loss with global invertibility. No thermodynamic limit
+RQ16,H11,EXP-06-012 EXP-06-013,PARTIAL,Synthetic readings. Follow-up predicts a second oscillator under calibration assumptions
+RQ17,H11 H14,EXP-06-006 EXP-06-010,PARTIAL,Accumulated changes and counter recoding assume an ordering
+RQ18,H11 H14,EXP-06-001,MODEL_ONLY,The frozen clock and system show no internal change. External duration is unobserved
+RQ19,H13,EXP-06-004 EXP-06-005 EXP-06-006,MODEL_ONLY,Reversing the reading alone produces ambiguous targets unlike reversing both
+RQ20,H12,EXP-06-011,OPEN,In-sample agreement supplies no discriminating prediction
+RQ21,H13 H14,EXP-06-009 EXP-06-012,PARTIAL,Periodicity aliases readings without phase direction and cycle information
+RQ22,H07 H16,EXP-02-001 EXP-03-008 EXP-04-004,PARTIAL,Residuals and surviving records are measurable. Event identity is not inferred
+RQ23,H05 H15,EXP-03-008,OPEN,Token identity depends on a convention
+RQ24,H12,,OPEN,Requires different prespecified predictions on unseen observations

@@ -17,11 +17,13 @@ def test_pages():
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.goto(f"http://127.0.0.1:{server.server_port}/")
+        p.locator("details:has(#summary) summary").click()
         p.wait_for_selector("#summary:not(:empty)")
         for n in range(1, 9):
             p.select_option("#nav", str(n))
             p.wait_for_selector(f'a[href="../data/raw/0{n}.json"]', timeout=4000)
             p.select_option("#case", index=1)
+            p.locator("details:has(#detail) summary").click()
             assert "EXP-" in p.inner_text("#detail")
             if n == 1:
                 for key in ["play", "pause", "step", "rev", "reset"]:

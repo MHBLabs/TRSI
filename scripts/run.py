@@ -14,7 +14,10 @@ parser.add_argument("--config")
 args = parser.parse_args()
 k = f"{args.phase:02}"
 config = json.loads(Path(args.config or f"configs/{k}.json").read_text())
-module = importlib.import_module("fsr_trsi.p" + k)
+# Reproduce the frozen figures and manifests with the exact archived sources.
+# Alternative runs go to build/ and use the revised estimators.
+baseline = args.mode == "STANDARD" and not args.config and k in ("02", "05")
+module = importlib.import_module(("fsr_trsi.v1.p" if baseline else "fsr_trsi.p") + k)
 root = (
     Path(".")
     if args.mode == "STANDARD" and not args.config
