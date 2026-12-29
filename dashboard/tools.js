@@ -1,3 +1,4 @@
+function labText(fa,en){return document.documentElement.lang==='en'?en:fa}
 function tools(n){
  const panel=document.createElement('section')
  view.prepend(panel)
@@ -16,10 +17,10 @@ function tools(n){
  function draw(){
  g.clearRect(0,0,860,330);let i=+slider.value
  g.fillStyle=i<frames.length/2?'#1f66a6':'#df7600'
- if(!frames.length){g.fillText('Large ensemble · error vs reverse step',20,20);let max=Math.max(...data.error,1e-14);data.error.forEach((v,j)=>g.fillRect(10*j,320-v*270/max,5,4));return}
+ if(!frames.length){g.fillText(labText('مجموعهٔ بزرگ · خطا بر حسب گام برگشت','Large ensemble · error vs reverse step'),20,20);let max=Math.max(...data.error,1e-14);data.error.forEach((v,j)=>g.fillRect(10*j,320-v*270/max,5,4));return}
  if(n===5){for(let [x,y] of frames[i]){g.beginPath();g.arc(430+x*60,160+y*60,6,0,7);g.fill()}return}
  for(let [x,v] of frames.slice(0,i+1))g.fillRect(210+x*100,160-v*100,3,3)
- g.fillText('q vs velocity',15,20)
+ g.fillText(labText('مکان و سرعت','q vs velocity'),15,20)
  let x=620,y=85;for(let j=0;j<frames[i].length;j+=2){let q=frames[i][j];g.beginPath();g.moveTo(x,y);x+=105*Math.sin(q);y+=105*Math.cos(q);g.lineTo(x,y);g.stroke();g.beginPath();g.arc(x,y,9,0,7);g.fill()}
  }
  slider.oninput=draw;$('animate').onclick=()=>{clearInterval(timer);timer=setInterval(()=>{slider.value++;draw();if(slider.value===slider.max)clearInterval(timer)},25)};draw()
@@ -44,12 +45,12 @@ function inspectCase(n,r) {
  for(let row of d.trials){let [q,w,e,s,t]=row.slice(7)
  const decision=Number(($('w').checked&&w===q)||($('e').checked&&e===q)||($('s').checked&&s)||($('t').checked&&t))
  num+=Number(decision===row[0]);external+=Number(row[6]===row[0])}
- $('knowledge').textContent='Internal '+num+'/'+d.trials.length+' · external log '+external+'/'+d.trials.length}
+ $('knowledge').textContent=labText('درونی ','Internal ')+num+'/'+d.trials.length+labText(' · ثبت بیرونی ',' · external log ')+external+'/'+d.trials.length}
  block.querySelectorAll('input').forEach(el=>el.onchange=score);score()
  }
  if(n===6||n===7){
  let curves=n===6?[d.reading,d.system,d.aux,d.paths[0]]:[d.source,d.guess]
- block.innerHTML=(n===6?'Clock · system · second clock · accumulated change':'Source · reconstruction | H(X|Y) = '+d.conditional+' bit · accuracy '+d.accuracy)+'<canvas id=compare width=820 height=230></canvas>'
+ block.innerHTML=(n===6?'Clock · system · second clock · accumulated change':labText('منبع · بازسازی | ','Source · reconstruction | ')+'<bdi dir="ltr">H(X|Y) = '+d.conditional+'</bdi>'+labText(' بیت · دقت ',' bit · accuracy ')+d.accuracy)+'<canvas id=compare width=820 height=230></canvas>'
  let g=$('compare').getContext('2d'),max=Math.max(1,...curves.flat())
  curves.forEach((v,j)=>{g.beginPath();g.strokeStyle=['#1767ad','#ea7200','#7045a6','#087751'][j];g.lineWidth=3;g.setLineDash([12,3*j]);v.forEach((x,i)=>g.lineTo(15+780*i/(v.length-1),190-165*x/max));g.stroke()})
  }
