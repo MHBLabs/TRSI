@@ -61,11 +61,18 @@ main{padding-bottom:50px}
 @media(max-width:940px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.hero{grid-template-columns:1fr;gap:10px}.hero svg{max-width:300px;margin:auto}.brand{font-size:14px}.home{padding:9px 12px;font-size:14px}.card,.box,details{padding:15px}.grid{gap:10px}.bar{margin-top:20px}.card h3{font-size:17px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}.brand svg{display:none}}
+#language{font-weight:600;min-width:94px;margin-inline-end:auto}
+html:lang(en) body{font-family:system-ui,sans-serif;line-height:1.65}
+html:lang(en) .arrow{transform:scaleX(-1)}
+.arrow{display:inline-block}
+#state,canvas{direction:ltr}
+@media(max-width:520px){header{gap:7px}.brand{font-size:12px}.brand svg{display:none}#language,.home{padding:8px 10px;min-width:0;font-size:14px}}
 </style>
 </head>
 <body>
 <header>
-<a class="home" id="home" href="../"><span aria-hidden="true">→</span> بازگشت به TRSI</a>
+<a class="home" id="home" href="../"><span class="arrow" aria-hidden="true">→</span> بازگشت به TRSI</a>
+<button id="language" type="button" lang="en">English</button>
 <div class="brand" dir="ltr"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 18Q11 0 18 18T32 18" fill="none" stroke="#a2ffde" stroke-width="2.5"/></svg>FSR / TRSI</div>
 </header>
 <main>
@@ -73,7 +80,7 @@ main{padding-bottom:50px}
 <div><span class="eyebrow" dir="ltr">TIME &amp; REVERSIBILITY LAB</span>
 <h1>آزمایشگاه زمان و برگشت‌پذیری</h1>
 <p>اگر جسمی به جای اولش برگردد، آیا حالت اولیه‌اش هم بازمی‌گردد؟ روی موج سینوسی مسیر را معکوس کنید و جهت حرکت را در یک مکان یکسان مقایسه کنید.</p>
-<a class="primary" href="#signals">آزمایش موج سینوسی <span aria-hidden="true">←</span></a></div>
+<a class="primary" href="#signals">آزمایش موج سینوسی <span class="arrow" aria-hidden="true">←</span></a></div>
 <svg viewBox="0 0 420 224" role="img" aria-label="دو منحنی با پیکان‌های رفت و برگشت">
 <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse" x="18" y="16"><path d="M24 0H0V24" fill="none" stroke="#99ecdc" stroke-opacity=".22"/></pattern></defs>
 <rect x="18" y="16" width="384" height="192" fill="url(#grid)"/>
@@ -103,12 +110,210 @@ function sine(){
  ctx.clearRect(0,0,960,330)
  for(let end of [128,i]){ctx.beginPath();for(let j=0;j<=end;j++)ctx.lineTo(...pt(j));ctx.strokeStyle=end===128?'#aabccc':v>0?'#006860':'#bc5426';ctx.lineWidth=4;ctx.stroke()}
  ctx.beginPath();ctx.arc(...pt(i),9,0,7);ctx.fill()
- $('state').textContent=`x = ${d.forward[i].toFixed(3)} rad · y = ${(A*Math.sin(f*d.forward[i])).toFixed(3)} · dx/ds = ${v} · ${v>0?'→':'←'} · same x on return, opposite velocity`}
+ $('state').textContent=`x = ${d.forward[i].toFixed(3)} rad · y = ${(A*Math.sin(f*d.forward[i])).toFixed(3)} · dx/ds = ${v} · ${v>0?'→':'←'} · ${english?"same x on return, opposite velocity":"در بازگشت، مکان یکسان و جهت سرعت معکوس است"}`}
  function tick(){if(i>=+$('Turn').value)v=-1;if(i===0)v=1;i+=v;draw()}
  $('step').onclick=tick;$('reset').onclick=()=>{clearInterval(timer);i=0;v=1;draw()};$('rev').onclick=()=>{v=-v;draw()};$('pause').onclick=()=>clearInterval(timer);$('play').onclick=()=>{clearInterval(timer);timer=setInterval(tick,90/$('Speed').value)};view.querySelectorAll('input').forEach(e=>e.oninput=draw);draw()
 }
 const localLab=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
-if(localLab) $('home').href='https://mhblabs.github.io/TRSI/'
+const languageKey='trsi.language'
+let choice=new URLSearchParams(location.search).get('lang')
+if(!['en','fa'].includes(choice)){try{choice=localStorage.getItem(languageKey)}catch{}}
+let english=choice==='en'
+const labels=new Map()
+for(const pair of [["بازگشت به TRSI","Back to TRSI"],
+  ["آزمایشگاه زمان و برگشت‌پذیری","Time and Reversibility Laboratory"],
+  ["اگر جسمی به جای اولش برگردد، آیا حالت اولیه‌اش هم بازمی‌گردد؟ روی موج سینوسی مسیر را معکوس کنید و جهت حرکت را در یک مکان یکسان مقایسه کنید.","When an object returns to its starting point, does it recover its original state? Reverse the motion along a sine wave and compare the direction of travel at the same position."],
+  ["آزمایش موج سینوسی","Try the sine wave"],
+  ["بخش‌های آزمایشگاه","Lab sections"],
+  ["انتخاب بخش","Choose a section"],
+  ["نمای کلی","Overview"],
+  ["سیگنال‌ها","Signals"],
+  ["مسیر رفت و برگشت روی موج سینوسی","Trace a sine wave forward and backward"],
+  ["دینامیک","Dynamics"],
+  ["مقایسهٔ حرکت و سرعت در مدل‌های مکانیکی","Compare motion and velocity in mechanical models"],
+  ["تصاویر لحظه‌ای","Snapshots"],
+  ["ذخیره و بازیابی اجزای یک حالت","Save and restore parts of a state"],
+  ["ناظرها","Observers"],
+  ["اثر حافظه بر تشخیص رخدادها","Explore how memory affects event recognition"],
+  ["ذرات","Particles"],
+  ["بررسی بازگشت مجموعه‌ای از ذرات","Follow a group of particles on its return path"],
+  ["ساعت‌ها","Clocks"],
+  ["مقایسهٔ زمان‌سنج‌های درونی و تغییرات سیستم","Compare internal clocks with changes in the system"],
+  ["اطلاعات","Information"],
+  ["مقایسهٔ دادهٔ اولیه با بازسازی آن","Compare original and reconstructed data"],
+  ["نتایج","Results"],
+  ["بررسی شواهد و ارزیابی فرضیه‌ها","Review the evidence and assess hypotheses"],
+  ["فهرست آزمایش‌ها","Experiment registry"],
+  ["گزارش نهایی","Final report"],
+  ["پرسش‌های پژوهش","Research questions"],
+  ["فرضیه‌ها","Hypotheses"],
+  ["وضعیت پژوهش و سوابق آزمایش‌ها","Research status and experiment log"],
+  ["بارگذاری سوابق انجام نشد.","Could not load the experiment log."],
+  ["در حال بارگذاری…","Loading…"],
+  ["حالت آزمایش","Experiment case"],
+  ["داده‌ها (JSON)","Data (JSON)"],
+  ["گزارش بخش","Section report"],
+  ["داده‌های حالت انتخاب‌شده","Selected case data"],
+  ["نتایج ذخیره‌شده را اینجا ببینید. برای اجرای محاسبات تازه،","View saved results here. To run new calculations,"],
+  ["آزمایشگاه را روی رایانهٔ خود اجرا کنید","run the lab locally"],
+  ["همهٔ بخش‌ها","All sections"],
+  ["این بخش بارگذاری نشد.","Could not load this section."],
+  ["تلاش دوباره","Try again"],
+  ["پخش","Play"],
+  ["معکوس کردن","Reverse"],
+  ["مکث","Pause"],
+  ["بازنشانی","Reset"],
+  ["یک گام","Step"],
+  ["سرعت","Speed"],
+  ["بسامد","Frequency"],
+  ["دامنه","Amplitude"],
+  ["نقطهٔ بازگشت","Turn"],
+  ["اجرای آزمایش بازگشت","Run echo"],
+  ["نمایش حرکت","Animate"],
+  ["ذخیره","Save"],
+  ["بازیابی انتخاب‌شده‌ها","Restore selected"],
+  ["بازیابی همه","Restore all"],
+  ["انشعاب و یک گام","Branch + step"],
+  ["حافظهٔ کاری","Working"],
+  ["حافظهٔ رویدادی","Episodes"],
+  ["حافظهٔ معنایی","Semantic"],
+  ["محیط","Environment"],
+  ["ساعت · سیستم · ساعت دوم · تغییر انباشته","Clock · system · second clock · accumulated change"],
+  ["ارزیابی فرضیه‌ها","Hypothesis assessment"],
+  ["شواهد","Evidence"]]) {
+ for(const word of pair) labels.set(word,pair)
+}
+const casesFA={
+ "forward": "حرکت رو به جلو",
+ "period": "دوره",
+ "maximum": "بیشینه",
+ "minimum": "کمینه",
+ "zero": "صفر",
+ "arbitrary": "نقطهٔ دلخواه",
+ "perturbed": "با اختلال",
+ "snapshot": "تصویر لحظه‌ای",
+ "linear vs periodic": "خطی و تناوبی",
+ "cosine": "کسینوس",
+ "multitone": "چندبسامدی",
+ "asymmetric": "نامتقارن",
+ "damped": "میرا",
+ "chirp": "بسامد متغیر",
+ "projections": "تصویرها",
+ "harmonic": "هماهنگ",
+ "driven": "واداشته",
+ "linear pendulum": "آونگ خطی",
+ "pendulum": "آونگ",
+ "double pendulum": "آونگ دوتایی",
+ "normal": "عادی",
+ "retrace": "بازپیمایی",
+ "load": "بارگذاری",
+ "partial": "جزئی",
+ "complete": "کامل",
+ "fork": "انشعاب",
+ "repeat": "تکرار",
+ "different history": "تاریخچهٔ متفاوت",
+ "hidden": "پنهان",
+ "deterministic future": "آیندهٔ قطعی",
+ "random replay": "بازپخش تصادفی",
+ "memory and environment": "حافظه و محیط",
+ "environment": "محیط",
+ "memory": "حافظه",
+ "full restore": "بازیابی کامل",
+ "working only": "فقط حافظهٔ کاری",
+ "remove episodic": "حذف حافظهٔ رویدادی",
+ "remove semantic": "حذف حافظهٔ معنایی",
+ "trace": "ردپا",
+ "two readers": "دو خوانشگر",
+ "false memory": "حافظهٔ کاذب",
+ "hidden history": "تاریخچهٔ پنهان",
+ "external comparison": "مقایسهٔ بیرونی",
+ "all": "همه",
+ "except one": "همه به‌جز یکی",
+ "velocity": "سرعت",
+ "position": "مکان",
+ "precision": "دقت",
+ "drag": "مقاومت",
+ "noise": "نویز",
+ "scale": "مقیاس",
+ "duration": "مدت",
+ "unstable vs shear": "ناپایداری و برش",
+ "integer": "عدد صحیح",
+ "half": "نصف",
+ "coarse return": "بازگشت تقریبی",
+ "freeze all": "توقف همه",
+ "freeze clock": "توقف ساعت",
+ "freeze reader": "توقف خوانشگر",
+ "reverse clock": "معکوس کردن ساعت",
+ "reverse system": "معکوس کردن سیستم",
+ "reverse both": "معکوس کردن هر دو",
+ "drift": "رانش",
+ "reset clock": "بازنشانی ساعت",
+ "lose count": "گم کردن شمارش",
+ "same histories": "تاریخچه‌های یکسان",
+ "matched": "همسان",
+ "oscillator": "نوسانگر",
+ "aperiodic": "غیرتناوبی",
+ "full": "کامل",
+ "erase": "پاک‌سازی",
+ "memory removed": "حذف حافظه",
+ "copy to environment": "کپی در محیط",
+ "resolution": "تفکیک‌پذیری",
+ "incomplete reversal": "وارونگی ناقص",
+ "decode": "رمزگشایی",
+ "many to one": "چند به یک",
+ "reversible logic": "منطق برگشت‌پذیر",
+ "global vs local": "سراسری و محلی",
+ "direction": "جهت",
+ "DOP853": "DOP853",
+ "analytic grid": "شبکهٔ تحلیلی",
+ "repeated observer": "ناظر تکراری",
+ "independent decode": "رمزگشایی مستقل",
+ "F reversible logic": "منطق برگشت‌پذیر F"
+}
+const translate=word=>labels.get(word)?.[english?1:0]??word
+function translateUI(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ for(let node;node=walker.nextNode();){
+  if(node.parentElement.closest('script,style,pre,svg,#language,#state,#case,#model'))continue
+  const key=node.data.trim()
+  if(labels.has(key))node.data=node.data.replace(key,translate(key))
+ }
+ for(const id of ['case','model']){
+  const select=$(id)
+  if(!select)continue
+  select.dir=english?'ltr':'rtl'
+  for(const opt of select.options){
+   const name=rows[opt.value].case
+   opt.text=english?name:(casesFA[name]||name)
+  }
+ }
+ const plot=view.querySelector('img')
+ if(plot)plot.alt=(english?'Plot for ':'نمودار ')+translate(pages[+nav.value][1])
+}
+function setLanguage(lang,manual=false){
+ english=lang==='en'
+ const dir=english?'ltr':'rtl'
+ document.documentElement.lang=lang
+ document.documentElement.dir=dir
+ document.title=translate('آزمایشگاه زمان و برگشت‌پذیری')+' | TRSI'
+ $('language').textContent=english?'فارسی':'English'
+ $('language').lang=english?'fa':'en'
+ $('intro').querySelector('svg').setAttribute('aria-label',english?'Two curves with forward and reverse arrows':'دو منحنی با پیکان‌های رفت و برگشت')
+ $('home').href=(localLab?'https://mhblabs.github.io/TRSI/':'../')+'?lang='+lang
+ translateUI(document.body)
+ if($('plot'))$('Frequency').oninput()
+ if($('knowledge'))$('w').onchange()
+ if($('compare'))$('case').onchange()
+ if($('frame')?.oninput)$('frame').oninput()
+ if(manual){
+  try{localStorage.setItem(languageKey,lang)}catch{}
+  const url=new URL(location.href)
+  url.searchParams.set('lang',lang)
+  history.replaceState(null,'',url)
+ }
+}
+$('language').onclick=()=>setLanguage(english?'fa':'en',true)
+
 const pages=[
  ['overview','نمای کلی'],
  ['signals','سیگنال‌ها','مسیر رفت و برگشت روی موج سینوسی','M2 12Q7 -5 12 12T22 12'],
@@ -124,10 +329,10 @@ const archive='<a href="../research/EXPERIMENT_REGISTRY.csv">فهرست آزما
 let revision=0
 function overview(){
  view.innerHTML='<div class="grid">'+pages.slice(1).map(([id,name,desc,path],i)=>
- `<a class="card" href="#${id}"><div class="cardtop"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg><span dir="ltr">0${i+1}</span></div><h3>${name} ←</h3><p>${desc}</p></a>`).join('')+
+ `<a class="card" href="#${id}"><div class="cardtop"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg><span dir="ltr">0${i+1}</span></div><h3>${name} <span class="arrow" aria-hidden="true">←</span></h3><p>${desc}</p></a>`).join('')+
  '</div><div class="links"><a href="../research/RESEARCH_QUESTIONS.csv">پرسش‌های پژوهش</a><a href="../research/HYPOTHESIS_EVALUATION_MATRIX.csv">فرضیه‌ها</a>'+archive+'</div><details><summary>وضعیت پژوهش و سوابق آزمایش‌ها</summary><pre id="summary"></pre></details>'
  const summary=$('summary')
- Promise.all(['RESEARCH_STATE.md','research/EXPERIMENT_REGISTRY.csv'].map(get)).then(parts=>summary.textContent=parts.join('\n\n')).catch(()=>summary.textContent='بارگذاری سوابق انجام نشد.')
+ Promise.all(['RESEARCH_STATE.md','research/EXPERIMENT_REGISTRY.csv'].map(get)).then(parts=>summary.textContent=parts.join('\n\n')).catch(()=>summary.textContent=translate('بارگذاری سوابق انجام نشد.'))
 }
 async function openPage(){
  clearInterval(timer)
@@ -136,35 +341,38 @@ async function openPage(){
  $('intro').hidden=!!n
  $('title').textContent=n?pages[n][1]:'بخش‌های آزمایشگاه'
  view.className=n?'box':''
- view.dir=n?'ltr':'rtl'
+ view.removeAttribute('dir')
  if(rev>1){window.scrollTo(0,0);$('title').focus({preventScroll:true})}
- if(!n){overview();return}
- view.innerHTML='<p dir="rtl">در حال بارگذاری…</p>'
+ if(!n){overview();translateUI(document.body);return}
+ view.innerHTML='<p>در حال بارگذاری…</p>'
+ translateUI(document.body)
  try{
  const data=JSON.parse(await get('data/raw/'+k+'.json'))
  if(rev!==revision)return
  rows=data
  if(n===1)sine();else view.innerHTML=''
- view.insertAdjacentHTML('beforeend',`<div class="links" dir="rtl"><label>حالت آزمایش <select dir="ltr" id="case"></select></label><a download href="../data/raw/${k}.json">داده‌ها (JSON)</a><a href="../reports/phase_${k}/PHASE_${k}_REPORT.html">گزارش بخش</a><a href="../figures/${k}.svg">SVG</a><a href="../figures/${k}.png">PNG</a></div>
+ view.insertAdjacentHTML('beforeend',`<div class="links"><label>حالت آزمایش <select dir="ltr" id="case"></select></label><a download href="../data/raw/${k}.json">داده‌ها (JSON)</a><a href="../reports/phase_${k}/PHASE_${k}_REPORT.html">گزارش بخش</a><a href="../figures/${k}.svg">SVG</a><a href="../figures/${k}.png">PNG</a></div>
  <img src="../figures/${k}.png" alt="نمودار ${pages[n][1]}"><section id="interpret"></section>
- <details dir="rtl"><summary>داده‌های حالت انتخاب‌شده</summary><pre id="detail"></pre></details>`)
+ <details><summary>داده‌های حالت انتخاب‌شده</summary><pre id="detail"></pre></details>`)
  choices('case',rows.map(r=>r.case))
- $('case').onchange=()=>{const r=rows[$('case').value];$('detail').textContent=JSON.stringify(r,null,2);inspectCase(n,r)}
+ $('case').onchange=()=>{const r=rows[$('case').value];$('detail').textContent=JSON.stringify(r,null,2);inspectCase(n,r);translateUI($('interpret'))}
  $('case').onchange()
  if((n===2||n===5)&&!localLab){
- view.insertAdjacentHTML('afterbegin','<p class="note" dir="rtl">نتایج ذخیره‌شده را اینجا ببینید. برای اجرای محاسبات تازه، <a href="https://github.com/MHBLabs/TRSI#readme">آزمایشگاه را روی رایانهٔ خود اجرا کنید</a>.</p>')
+ view.insertAdjacentHTML('afterbegin','<p class="note">نتایج ذخیره‌شده را اینجا ببینید. برای اجرای محاسبات تازه، <a href="https://github.com/MHBLabs/TRSI#readme">آزمایشگاه را روی رایانهٔ خود اجرا کنید</a>.</p>')
  }else if([2,3,5].includes(n)){
  tools(n)
  view.firstElementChild.querySelector('p')?.remove()
  }
- view.insertAdjacentHTML('beforeend','<div dir="rtl" class="links"><a href="#overview">همهٔ بخش‌ها</a>'+archive+'</div>')
+ view.insertAdjacentHTML('beforeend','<div class="links"><a href="#overview">همهٔ بخش‌ها</a>'+archive+'</div>')
+ translateUI(view)
  }catch(error){
- if(rev===revision){console.error(error);view.innerHTML='<p dir="rtl">این بخش بارگذاری نشد. <button id="retry">تلاش دوباره</button></p>';$('retry').onclick=openPage}
+ if(rev===revision){console.error(error);view.innerHTML='<p>این بخش بارگذاری نشد. <button id="retry">تلاش دوباره</button></p>';$('retry').onclick=openPage;translateUI(view)}
  }
 }
 choices('nav',pages.map(p=>p[1]))
 nav.onchange=()=>{location.hash=pages[nav.value][0]}
 function startLab(){
+ setLanguage(english?"en":"fa")
  window.addEventListener('hashchange',openPage)
  openPage()
 }
